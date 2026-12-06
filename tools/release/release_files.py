@@ -34,6 +34,9 @@ if __name__ == "__main__":
       continue
 
     rf = os.fsdecode(tracked_file)
+    # The prebuilt workflow stages the compiled HTML, not the frontend source.
+    if rf.startswith("openpilot/sunnylink_frontend/"):
+      continue
     if not os.getenv("INCLUDE_BIG_MODEL") and rf.startswith("openpilot/selfdrive/modeld/models/big_"):
       continue
     blacklisted = any(re.search(p, rf) for p in blacklist)
