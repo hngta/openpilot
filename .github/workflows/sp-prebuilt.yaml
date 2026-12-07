@@ -25,6 +25,10 @@ jobs:
           fetch-depth: 1
           submodules: recursive
           persist-credentials: false
+      - name: Use SunnyConf main
+        run: |
+          git submodule update --remote -- openpilot/sunnyconf
+          git -C openpilot/sunnyconf log -1 --oneline
       - run: ./lfs.py pull --exclude=''
 
       - name: Import the AGNOS system image this commit pins
@@ -84,15 +88,15 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 10.28.1
-          package_json_file: openpilot/sunnylink_frontend/package.json
+          package_json_file: openpilot/sunnylink/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22.16.0
           cache: pnpm
-          cache-dependency-path: openpilot/sunnylink_frontend/pnpm-lock.yaml
+          cache-dependency-path: openpilot/sunnylink/pnpm-lock.yaml
 
       - name: Build and stage SunnyLink Offline
-        working-directory: openpilot/sunnylink_frontend
+        working-directory: openpilot/sunnylink
         run: |
           pnpm install --frozen-lockfile
           pnpm build:offline
@@ -145,8 +149,8 @@ jobs:
           test -s "$BUILD_DIR/openpilot/sunnyconf/daemon/main.py"
           test -s "$BUILD_DIR/openpilot/sunnypilot/sunnylink/offline_web.py"
           test -s "$BUILD_DIR/openpilot/sunnypilot/sunnylink/SunnyLink-Offline.html"
-          cmp openpilot/sunnylink_frontend/build-offline/SunnyLink-Offline.html "$BUILD_DIR/openpilot/sunnypilot/sunnylink/SunnyLink-Offline.html"
-          test ! -e "$BUILD_DIR/openpilot/sunnylink_frontend"
+          cmp openpilot/sunnylink/build-offline/SunnyLink-Offline.html "$BUILD_DIR/openpilot/sunnypilot/sunnylink/SunnyLink-Offline.html"
+          test ! -e "$BUILD_DIR/openpilot/sunnylink"
           font=openpilot/selfdrive/assets/fonts/NotoSansCJKsc-Regular.otf
           cmp "$font" "$BUILD_DIR/$font"
           test "$(head -c 4 "$BUILD_DIR/$font")" = OTTO
