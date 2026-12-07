@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 from pathlib import Path
-import gettext
 import json
 
 import pyray as rl
@@ -9,6 +8,7 @@ FONT_DIR = Path(__file__).resolve().parent
 SELFDRIVE_DIR = FONT_DIR.parents[1]
 TRANSLATIONS_DIR = SELFDRIVE_DIR / "ui" / "translations"
 LANGUAGES_FILE = TRANSLATIONS_DIR / "languages.json"
+SIMPLIFIED_CHINESE_FONT = FONT_DIR / "NotoSansCJKsc-Regular.otf"
 
 GLYPH_PADDING = 6
 EXTRA_CHARS = "–‑✓×°§•X⚙✕◀▶✔⌫⇧␣○●↳çêüñ–‑✓×°§•€£¥"
@@ -20,24 +20,6 @@ def _languages():
     return {}
   with LANGUAGES_FILE.open(encoding="utf-8") as f:
     return json.load(f)
-
-
-def _dragonpilot_chars(code: str) -> set[str]:
-  """Characters used by dragonpilot's own translations (dragonpilot_{code}.mo).
-
-  dp settings translate via a separate catalog from openpilot's app_{code}.po,
-  so their glyphs must be baked too — otherwise translated dp settings render
-  as '?' (the catalog ships compiled, so we read the .mo, not a .po source)."""
-  mo_path = TRANSLATIONS_DIR / f"dragonpilot_{code}.mo"
-  if not mo_path.exists():
-    return set()
-  with mo_path.open("rb") as fh:
-    catalog = gettext.GNUTranslations(fh)._catalog
-  chars: set[str] = set()
-  for value in catalog.values():
-    if isinstance(value, str):
-      chars |= set(value)
-  return chars
 
 
 def _char_sets():
@@ -52,7 +34,9 @@ def _char_sets():
       chars = set(po_path.read_text(encoding="utf-8"))
     except FileNotFoundError:
       continue
-    chars |= _dragonpilot_chars(code)
+    dp_catalog = TRANSLATIONS_DIR / f"dragonpilot_{code}.po"
+    if dp_catalog.exists():
+      chars.update(dp_catalog.read_text(encoding="utf-8"))
     if code in UNIFONT_LANGUAGES:
       lang_chars = set(base) | chars
       per_lang[code] = tuple(sorted(ord(c) for c in lang_chars))
@@ -115,7 +99,7 @@ def _write_bmfont(path: Path, font_size: int, face: str, atlas_name: str, line_h
 
 def _process_font(font_path: Path, codepoints: tuple[int, ...], output_name: str | None = None):
   stem = output_name or font_path.stem
-  font_size = 48 if font_path.stem.lower().startswith("opfont") else 200
+  font_size = 48 if stem.lower().startswith("opfont") else 200
   print(f"Processing {font_path.name} -> {stem} ({len(codepoints)} glyphs @ {font_size}px)...")
 
   data = font_path.read_bytes()
@@ -152,7 +136,7 @@ def main():
   opfonts: list[Path] = []
 
   for font in fonts:
-    if "emoji" in font.name.lower() or font.name == "unifont.otf":
+    if "emoji" in font.name.lower() or font.name == "unifont.otf" or font == SIMPLIFIED_CHINESE_FONT:
       continue
     if font.stem.lower().startswith("opfont"):
       opfonts.append(font)
@@ -170,7 +154,8 @@ def main():
 
     # Per-language atlases: ASCII + that language's .po chars
     for lang_code, lang_cp in per_lang.items():
-      _process_font(opfont_path, lang_cp, output_name=f"{weight}-{lang_code}")
+      source_font = SIMPLIFIED_CHINESE_FONT if lang_code == "zh-CHS" else opfont_path
+      _process_font(source_font, lang_cp, output_name=f"{weight}-{lang_code}")
 
   return 0
 

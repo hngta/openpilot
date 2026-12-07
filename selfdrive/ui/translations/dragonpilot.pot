@@ -569,3 +569,36 @@ msgstr ""
 #, python-format
 msgid "Off = Disable Auto Lane Change."
 msgstr ""
+
+msgid "Lateral"
+msgstr ""
+
+msgid "Longitudinal"
+msgstr ""
+
+msgid "UI"
+msgstr ""
+
+msgid "Device"
+msgstr ""
+
+msgid "Openpilot"
+msgstr ""
+
+msgid "Developer"
+msgstr ""
+
+msgid "Let the Honda Nidec ACC handle gas and brake instead of openpilot. Lateral control (steering) still runs through openpilot."
+msgstr ""
+
+msgid "Let the car's built-in ACC handle gas and brake instead of openpilot. Lateral control (steering) still runs through openpilot."
+msgstr ""
+
+msgid "Restores stop-and-go behavior on Toyota Safety Sense 1.0 vehicles, allowing openpilot to resume from a full stop without driver intervention."
+msgstr ""
+
+msgid "Restores stop-and-go behavior on VAG A0 platform vehicles (Polo, Fabia, Ibiza, etc.), allowing openpilot to resume from a full stop without driver intervention."
+msgstr ""
+
+msgid "dashy - dragonpilot's all-in-one system hub.<br><br>Visit http://&lt;device_ip&gt;:5088 to access.<br><br>Enable this to use Tesla Visual/HUD."
+msgstr ""

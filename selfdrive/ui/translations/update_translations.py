@@ -14,10 +14,13 @@ def update_translations():
   for root, _, filenames in chain(os.walk(SYSTEM_UI_DIR),
                                   os.walk(os.path.join(UI_DIR, "widgets")),
                                   os.walk(os.path.join(UI_DIR, "layouts")),
+                                  os.walk(os.path.join(UI_DIR, "mici")),
                                   os.walk(os.path.join(UI_DIR, "onroad"))):
     for filename in filenames:
       if filename.endswith(".py"):
         files.append(os.path.relpath(os.path.join(root, filename), BASEDIR))
+
+  files.append("selfdrive/selfdrived/events.py")
 
   # Extract translatable strings and generate .pot template
   entries = extract_strings(files, BASEDIR)

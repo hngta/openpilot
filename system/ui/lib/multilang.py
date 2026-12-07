@@ -197,7 +197,7 @@ class Multilang:
     self.codes = {v: k for k, v in self.languages.items()}
 
     if self._params is not None:
-      lang = str(self._params.get("LanguageSetting")).removeprefix("main_")
+      lang = str(self._params.get("LanguageSetting", return_default=True)).removeprefix("main_")
       if lang in self.codes:
         self._language = lang
 

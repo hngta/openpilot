@@ -49,6 +49,7 @@ from cereal import messaging
 from openpilot.common.params import Params
 from openpilot.system.hardware import PC, HARDWARE
 from openpilot.system.ui.lib.multilang import multilang as base_multilang
+from dragonpilot.system.ui.lib.multilang import tr
 from dragonpilot.settings import SETTINGS
 
 try:
@@ -393,7 +394,7 @@ async def get_settings_config_api(request):
     params = cache.params
 
     # Update language if changed
-    current_lang = params.get("LanguageSetting")
+    current_lang = params.get("LanguageSetting", return_default=True)
     if current_lang:
         lang_str = current_lang.decode() if isinstance(current_lang, bytes) else str(current_lang)
         lang_str = lang_str.removeprefix("main_")
@@ -409,6 +410,7 @@ async def get_settings_config_api(request):
             continue
 
         section_copy = section.copy()
+        section_copy['title'] = tr(section['title'])
         settings_list = []
 
         for setting in section.get('settings', []):
