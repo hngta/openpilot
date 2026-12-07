@@ -1,7 +1,7 @@
 import select
 from serial import Serial
-from crcmod import mkCrcFun
 from struct import pack, unpack_from, calcsize
+
 
 class ModemDiag:
   def __init__(self):
@@ -15,7 +15,14 @@ class ModemDiag:
     serial.reset_output_buffer()
     return serial
 
-  ccitt_crc16 = mkCrcFun(0x11021, initCrc=0, xorOut=0xffff)
+  @staticmethod
+  def ccitt_crc16(data: bytes) -> int:
+    crc = 0xffff
+    for byte in data:
+      crc ^= byte
+      for _ in range(8):
+        crc = (crc >> 1) ^ (0x8408 if crc & 1 else 0)
+    return crc ^ 0xffff
   ESCAPE_CHAR = b'\x7d'
   TRAILER_CHAR = b'\x7e'
 

@@ -16,11 +16,15 @@ def build() -> None:
   if AGNOS:
     os.sched_setaffinity(0, range(8))  # ensure we can use the isolcpus cores
 
+  scons_command = ["scons"]
+  if AGNOS and os.getenv("AGNOS_MODERN") == "1":
+    scons_command.append("--minimal")
+
   # building with all cores can result in using too much memory, so retry serially
   compile_output: list[bytes] = []
   for parallelism in ([], ["-j4"], ["-j1"]):
     compile_output.clear()
-    with subprocess.Popen(["scons", *parallelism], cwd=BASEDIR, env={**os.environ, "PWD": BASEDIR}, stderr=subprocess.PIPE) as scons:
+    with subprocess.Popen([*scons_command, *parallelism], cwd=BASEDIR, env={**os.environ, "PWD": BASEDIR}, stderr=subprocess.PIPE) as scons:
       assert scons.stderr is not None
 
       # Read progress from stderr and update spinner

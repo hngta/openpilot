@@ -18,13 +18,18 @@ function agnos_init {
   sudo chmod 660 /dev/adsprpc-smd /dev/ion /dev/kgsl-3d0
 
   # Check if AGNOS update is required
-  if [ $(< /VERSION) != "$AGNOS_VERSION" ]; then
+  if agnos_update_required "$(< /VERSION)"; then
     AGNOS_PY="$DIR/system/hardware/tici/agnos.py"
-    MANIFEST="$DIR/system/hardware/tici/agnos.json"
-    if $AGNOS_PY --verify $MANIFEST; then
+    MANIFEST="$DIR/$AGNOS_MANIFEST"
+    if "$AGNOS_PY" --verify "$MANIFEST"; then
       sudo reboot
+    else
+      "$DIR/system/hardware/tici/updater" "$AGNOS_PY" "$MANIFEST"
     fi
-    $DIR/system/hardware/tici/updater $AGNOS_PY $MANIFEST
+    # Never start manager against the old OS if reboot or the updater returns.
+    if [ "$AGNOS_MODERN" = "1" ]; then
+      exit 1
+    fi
   fi
 }
 
@@ -240,6 +245,11 @@ function launch {
   cd system/manager
   if [ ! -f $DIR/prebuilt ]; then
     ./build.py
+  fi
+  if [ -f /AGNOS ]; then
+    if DASHY_DEPS=$(python3 "$DIR/dragonpilot/dashy/install_deps.py") && [ -n "$DASHY_DEPS" ]; then
+      export PYTHONPATH="$PYTHONPATH:$DASHY_DEPS"
+    fi
   fi
   ./manager.py
 

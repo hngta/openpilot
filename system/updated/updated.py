@@ -207,11 +207,16 @@ def handle_agnos_update() -> None:
   from openpilot.system.hardware.tici.agnos import flash_agnos_update, get_target_slot_number
 
   cur_version = HARDWARE.get_os_version()
-  updated_version = run(["bash", "-c", r"unset AGNOS_VERSION && source launch_env.sh && \
-                          echo -n $AGNOS_VERSION"], OVERLAY_MERGED).strip()
+  update_config = run(["bash", "-c", r'unset AGNOS_VERSION AGNOS_MANIFEST && source launch_env.sh && '
+                       r'printf "%s\n%s\n" "$AGNOS_VERSION" "${AGNOS_MANIFEST:-system/hardware/tici/agnos.json}"; '
+                       r'if declare -F agnos_update_required >/dev/null; then '
+                       r'if agnos_update_required "$1"; then echo yes; else echo no; fi; '
+                       r'elif [ "$1" != "$AGNOS_VERSION" ]; then echo yes; else echo no; fi',
+                       "agnos-update", cur_version], OVERLAY_MERGED)
+  updated_version, manifest, update_required = update_config.strip().splitlines()
 
   cloudlog.info(f"AGNOS version check: {cur_version} vs {updated_version}")
-  if cur_version == updated_version:
+  if update_required == "no":
     return
 
   # prevent an openpilot getting swapped in with a mismatched or partially downloaded agnos
@@ -220,7 +225,7 @@ def handle_agnos_update() -> None:
   cloudlog.info(f"Beginning background installation for AGNOS {updated_version}")
   set_offroad_alert("Offroad_NeosUpdate", True)
 
-  manifest_path = os.path.join(OVERLAY_MERGED, "system/hardware/tici/agnos.json")
+  manifest_path = os.path.join(OVERLAY_MERGED, manifest)
   target_slot_number = get_target_slot_number()
   flash_agnos_update(manifest_path, target_slot_number, cloudlog)
   set_offroad_alert("Offroad_NeosUpdate", False)

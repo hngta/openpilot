@@ -10,6 +10,11 @@ if [[ ! -f "$AGNOS_PY" || ! -f "$MANIFEST" ]]; then
   exit 1
 fi
 
+# Newer AGNOS ships an updater matched to its graphics runtime.
+if [[ -x /usr/comma/agnos-apps/updater ]]; then
+  exec /usr/comma/agnos-apps/updater "$AGNOS_PY" "$MANIFEST"
+fi
+
 if systemctl is-active --quiet weston-ready; then
   $DIR/updater_weston $AGNOS_PY $MANIFEST
 else

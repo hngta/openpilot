@@ -40,9 +40,38 @@ assert arch in [
   "Darwin",   # macOS arm64 (x86 not supported)
 ]
 
-pkg_names = ['acados', 'bzip2', 'capnproto', 'catch2', 'eigen', 'ffmpeg', 'json11', 'libjpeg', 'libyuv', 'ncurses', 'zeromq', 'zstd']
-pkgs = [importlib.import_module(name) for name in pkg_names]
+pkg_names = ['acados', 'capnproto', 'eigen', 'ffmpeg', 'json11', 'libusb', 'ncurses', 'zeromq', 'zstd']
+if arch != 'larch64' or GetOption('extras'):
+  pkg_names += ['bzip2', 'libyuv']
+if GetOption('extras'):
+  pkg_names.append('catch2')
+
+pkgs = []
+missing_packages = []
+for name in pkg_names:
+  try:
+    pkgs.append(importlib.import_module(name))
+  except ModuleNotFoundError as error:
+    if error.name != name:
+      raise
+    missing_packages.append(name)
+if missing_packages:
+  print(f"Missing build packages: {', '.join(missing_packages)}", file=sys.stderr)
+  Exit(1)
 acados = pkgs[pkg_names.index('acados')]
+ffmpeg = pkgs[pkg_names.index('ffmpeg')]
+# Older environments ship static FFmpeg and still need its private link dependencies.
+ffmpeg_lib_names = os.listdir(ffmpeg.LIB_DIR) if os.path.isdir(ffmpeg.LIB_DIR) else []
+ffmpeg_shared = any(
+  name.startswith('libavcodec.so') or (name.startswith('libavcodec') and name.endswith('.dylib'))
+  for name in ffmpeg_lib_names
+)
+ffmpeg_libs = ['avformat', 'avcodec', 'swresample', 'avutil']
+if not ffmpeg_shared:
+  ffmpeg_libs += ['x264', 'z']
+  if arch != "Darwin":
+    ffmpeg_libs += ['va', 'va-drm', 'drm']
+
 acados_include_dirs = [
   acados.INCLUDE_DIR,
   os.path.join(acados.INCLUDE_DIR, "blasfeo", "include"),
@@ -127,7 +156,7 @@ env = Environment(
     "#rednose/helpers",
     [x.LIB_DIR for x in pkgs],
   ],
-  RPATH=[],
+  RPATH=[ffmpeg.LIB_DIR] if ffmpeg_shared else [],
   CYTHONCFILESUFFIX=".cpp",
   COMPILATIONDB_USE_ABSPATH=True,
   REDNOSE_ROOT="#",
@@ -193,7 +222,7 @@ else:
 np_version = SCons.Script.Value(np.__version__)
 Export('envCython', 'np_version')
 
-Export('env', 'arch', 'acados')
+Export('env', 'arch', 'acados', 'ffmpeg_libs')
 
 # Setup cache dir
 cache_dir = '/data/scons_cache' if arch == "larch64" else '/tmp/scons_cache'

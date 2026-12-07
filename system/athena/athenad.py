@@ -23,7 +23,6 @@ from collections.abc import Callable
 
 import requests
 from requests.adapters import HTTPAdapter, DEFAULT_POOLBLOCK
-from jsonrpc import JSONRPCResponseManager, dispatcher
 from websocket import (ABNF, WebSocket, WebSocketException, WebSocketTimeoutException,
                        create_connection)
 
@@ -34,6 +33,7 @@ from openpilot.common.api import Api, get_key_pair
 from openpilot.common.utils import CallbackReader, get_upload_stream
 from openpilot.common.params import Params
 from openpilot.common.realtime import set_core_affinity
+from openpilot.system.athena.rpc import dispatcher, handle, is_call, is_response, loads
 from openpilot.system.hardware import HARDWARE, PC
 from openpilot.system.loggerd.xattr_cache import getxattr, setxattr
 from openpilot.common.swaglog import cloudlog
@@ -204,11 +204,11 @@ def jsonrpc_handler(end_event: threading.Event) -> None:
   while not end_event.is_set():
     try:
       data = recv_queue.get(timeout=1)
-      if "method" in data:
+      msg = loads(data)
+      if is_call(msg):
         cloudlog.event("athena.jsonrpc_handler.call_method", data=data)
-        response = JSONRPCResponseManager.handle(data, dispatcher)
-        send_queue.put_nowait(response.json)
-      elif "id" in data and ("result" in data or "error" in data):
+        send_queue.put_nowait(handle(msg, dispatcher))
+      elif is_response(msg):
         log_recv_queue.put_nowait(data)
       else:
         raise Exception("not a valid request or response")

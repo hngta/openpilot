@@ -844,6 +844,9 @@ def setup_aiohttp_app(host: str, port: int, debug: bool, car_brand=None,
     app.router.add_get("/api/ws", websocket_handler)  # WebSocket for data streaming
 
     # Static files
+    # On a fresh install Dashy can start before loggerd creates the recording directory.
+    if not PC:
+        os.makedirs(DEFAULT_DIR, exist_ok=True)
     app.router.add_static('/media', path=DEFAULT_DIR, name='media', show_index=False, follow_symlinks=False)
     app.router.add_static('/download', path=DEFAULT_DIR, name='download', show_index=False, follow_symlinks=False)
     app.router.add_get("/", lambda r: web.FileResponse(os.path.join(WEB_DIST_PATH, "index.html")))

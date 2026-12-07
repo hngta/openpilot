@@ -3,6 +3,7 @@ import hashlib
 import json
 import lzma
 import os
+from pathlib import Path
 import struct
 import subprocess
 import time
@@ -258,8 +259,7 @@ def flash_partition(target_slot_number: int, partition: dict, cloudlog, standalo
 
 
 def swap(manifest_path: str, target_slot_number: int, cloudlog) -> None:
-  update = json.load(open(manifest_path))
-  update = restore_partitions(update)
+  update = load_manifest(manifest_path)
   for partition in update:
     if not partition.get('full_check', False):
       clear_partition_hash(target_slot_number, partition)
@@ -274,8 +274,7 @@ def swap(manifest_path: str, target_slot_number: int, cloudlog) -> None:
 
 
 def flash_agnos_update(manifest_path: str, target_slot_number: int, cloudlog, standalone=False) -> None:
-  update = json.load(open(manifest_path))
-  update = restore_partitions(update)
+  update = load_manifest(manifest_path)
 
   cloudlog.info(f"Target slot {target_slot_number}")
 
@@ -304,27 +303,30 @@ def flash_agnos_update(manifest_path: str, target_slot_number: int, cloudlog, st
 
 
 def verify_agnos_update(manifest_path: str, target_slot_number: int) -> bool:
-  update = json.load(open(manifest_path))
-  update = restore_partitions(update)
+  update = load_manifest(manifest_path)
   return all(verify_partition(target_slot_number, partition) for partition in update)
+
+
+def load_manifest(manifest_path: str) -> list[dict]:
+  path = Path(manifest_path)
+  with path.open() as f:
+    partitions = json.load(f)
+  # Only the legacy Dragonpilot manifest needs the tici partition overrides.
+  if path.name != "agnos.json":
+    return partitions
+  return restore_partitions(partitions, path.with_name("agnos_tici.json"))
+
 
 # Implementation by Rick
 # This approach differs from common solutions and required extensive trial and error.
 # If you reuse or adapt this function, please provide proper credit.
-import base64
-def restore_partitions(partitions):
-  with open(base64.b64decode("L3N5cy9maXJtd2FyZS9kZXZpY2V0cmVlL2Jhc2UvbW9kZWw=").decode('utf-8')) as f:
+def restore_partitions(partitions, agnos_tici_path: Path):
+  with open("/sys/firmware/devicetree/base/model") as f:
     if f.read().strip('\x00').split('comma ')[-1] == 'tizi':
       return partitions
 
   partition_name_to_use = {'abl', 'boot'}
-  partitions_to_keep = {}
-  agnos_tici_path = ""
-
   try:
-    encoded_path = "L2RhdGEvb3BlbnBpbG90L3N5c3RlbS9oYXJkd2FyZS90aWNpL2Fnbm9zX3RpY2kuanNvbg=="
-    agnos_tici_path = base64.b64decode(encoded_path).decode('utf-8')
-
     with open(agnos_tici_path, 'r') as f:
       tici_partitions = json.load(f)
 

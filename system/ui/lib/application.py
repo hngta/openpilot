@@ -13,7 +13,7 @@ import subprocess
 from contextlib import contextmanager
 from collections.abc import Callable
 from collections import deque
-from enum import StrEnum
+from enum import IntEnum, StrEnum
 from pathlib import Path
 from typing import NamedTuple
 from importlib.resources import as_file, files
@@ -119,6 +119,18 @@ def _opfont_filename(inter_filename: str, lang_code: str) -> str:
   """Map an Inter font filename to the equivalent OpFont filename for a language."""
   weight_name = _OPFONT_WEIGHT.get(inter_filename, "Regular")
   return f"OpFont-{weight_name}-{lang_code}.fnt"
+
+
+class TextAlignment(IntEnum):
+  LEFT = 0
+  CENTER = 1
+  RIGHT = 2
+
+
+class TextAlignmentVertical(IntEnum):
+  TOP = 0
+  MIDDLE = 1
+  BOTTOM = 2
 
 
 def font_fallback(font: rl.Font) -> rl.Font:
@@ -349,7 +361,6 @@ class GuiApplication:
       rl.set_target_fps(0 if OFFSCREEN or vblank_control else fps)
 
       self._target_fps = fps
-      self._set_styles()
       self._load_fonts()
       self._patch_text_functions()
       self._patch_scissor_mode()
@@ -735,7 +746,6 @@ class GuiApplication:
     #     if font_weight_file != FontWeight.UNIFONT:
     #       rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
     #     self._fonts[font_weight_file] = font
-    # rl.gui_set_font(self._fonts[FontWeight.NORMAL])
 
     # dp - lazy, language-aware font loading. Set the active language then load
     # the NORMAL weight via font(), which picks OpFont (CJK-capable) over Inter
@@ -747,7 +757,6 @@ class GuiApplication:
     # on rebase; it pre-fills self._fonts with Inter and defeats font()'s OpFont
     # selection):
     self._active_lang_code = multilang.language
-    rl.gui_set_font(self.font(FontWeight.NORMAL))
 
   def on_language_changed(self, lang_code: str):
     # Map old texture IDs → weights so we can remap stale references
@@ -763,17 +772,9 @@ class GuiApplication:
     # Now safe to unload old fonts
     for f in old_fonts:
       rl.unload_font(f)
-    rl.gui_set_font(self.font(FontWeight.NORMAL))
     from openpilot.system.ui.lib import text_measure, wrap_text
     text_measure._cache.clear()
     wrap_text._cache.clear()
-
-  def _set_styles(self):
-    rl.gui_set_style(rl.GuiControl.DEFAULT, rl.GuiControlProperty.BORDER_WIDTH, 0)
-    rl.gui_set_style(rl.GuiControl.DEFAULT, rl.GuiDefaultProperty.TEXT_SIZE, DEFAULT_TEXT_SIZE)
-    rl.gui_set_style(rl.GuiControl.DEFAULT, rl.GuiDefaultProperty.BACKGROUND_COLOR, rl.color_to_int(rl.BLACK))
-    rl.gui_set_style(rl.GuiControl.DEFAULT, rl.GuiControlProperty.TEXT_COLOR_NORMAL, rl.color_to_int(DEFAULT_TEXT_COLOR))
-    rl.gui_set_style(rl.GuiControl.DEFAULT, rl.GuiControlProperty.BASE_COLOR_NORMAL, rl.color_to_int(rl.Color(50, 50, 50, 255)))
 
   def _patch_text_functions(self):
     # Wrap pyray text APIs to apply a global text size scale so our px sizes match Qt

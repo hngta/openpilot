@@ -1,6 +1,7 @@
 import os
 import operator
 import platform
+from importlib.util import find_spec
 
 from cereal import car
 from openpilot.common.params import Params
@@ -11,6 +12,10 @@ WEBCAM = os.getenv("USE_WEBCAM") is not None
 LITE = os.getenv("LITE") is not None
 
 TICI_DOS = "TICI_DOS" in os.environ
+
+# Some AGNOS images omit the optional browser-service dependencies.
+HAS_AIOHTTP = find_spec("aiohttp") is not None
+HAS_WEBRTC = HAS_AIOHTTP and find_spec("aiortc") is not None
 
 def driverview(started: bool, params: Params, CP: car.CarParams) -> bool:
   return started or params.get_bool("IsDriverViewEnabled")
@@ -122,7 +127,8 @@ procs = [
   PythonProcess("lateral_maneuversd", "tools.lateral_maneuvers.lateral_maneuversd", lat_maneuver),
   PythonProcess("radard", "selfdrive.controls.radard", only_onroad),
   PythonProcess("hardwared", "system.hardware.hardwared", always_run),
-  PythonProcess("modem", "system.hardware.tici.modem", always_run, enabled=TICI and not LITE),
+  PythonProcess("modem", "system.hardware.tici.modem", always_run,
+                enabled=TICI and not LITE and not os.path.isfile("/usr/lib/systemd/system/modem.service")),
   PythonProcess("tombstoned", "system.tombstoned", always_run, enabled=not PC),
   PythonProcess("updated", "system.updated.updated", only_offroad, enabled=not PC),
   PythonProcess("uploader", "system.loggerd.uploader", and_(comma_connect, always_run)),
@@ -131,12 +137,12 @@ procs = [
 
   # debug procs
   NativeProcess("bridge", "cereal/messaging", ["./bridge"], notcar),
-  PythonProcess("webrtcd", "system.webrtc.webrtcd", or_(notcar, opview)),
-  PythonProcess("webjoystick", "tools.bodyteleop.web", notcar),
+  PythonProcess("webrtcd", "system.webrtc.webrtcd", or_(notcar, opview), enabled=HAS_WEBRTC),
+  PythonProcess("webjoystick", "tools.bodyteleop.web", notcar, enabled=HAS_WEBRTC),
   PythonProcess("joystick", "tools.joystick.joystick_control", and_(joystick, iscar)),
 
   # dashy
-  PythonProcess("serverd", "dragonpilot.dashy.serverd", always_run),
+  PythonProcess("serverd", "dragonpilot.dashy.serverd", always_run, enabled=HAS_AIOHTTP),
   PythonProcess("dashyd", "dragonpilot.dashy.dashyd", and_(dashy, only_onroad)),
 ]
 
