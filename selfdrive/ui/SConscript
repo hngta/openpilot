@@ -9,11 +9,17 @@ source_files = Glob("#selfdrive/assets/fonts/*.ttf") + Glob("#selfdrive/assets/f
 output_files = [
   (f"#{Path(f.path).with_suffix('.fnt')}", f"#{Path(f.path).with_suffix('.png')}")
   for f in source_files
-  if "NotoColor" not in f.name
+  if "NotoColor" not in f.name and f.name not in ("NotoSansCJKsc-Regular.otf", "unifont.otf") and not f.name.startswith("OpFont-")
 ]
+output_files += [
+  (f"#{Path(f.path).with_suffix('')}-{lang}.fnt", f"#{Path(f.path).with_suffix('')}-{lang}.png")
+  for f in source_files if f.name.startswith("OpFont-")
+  for lang in ("Labels", "th", "zh-CHT", "zh-CHS", "ko", "ja")
+]
+catalogs = Glob("#selfdrive/ui/translations/*.po") + [File("#selfdrive/ui/translations/languages.json")]
 env.Command(
   target=output_files,
-  source=[generator, source_files],
+  source=[generator, source_files, catalogs],
   action=f"python3 {generator}",
 )
 

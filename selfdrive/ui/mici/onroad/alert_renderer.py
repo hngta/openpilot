@@ -10,6 +10,8 @@ from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.common.filter_simple import BounceFilter, FirstOrderFilter
 from openpilot.system.hardware import TICI
 from openpilot.system.ui.lib.application import gui_app, FontWeight, TextAlignment
+from openpilot.system.ui.lib.multilang import tr, tr_noop
+from openpilot.system.ui.lib.text_measure import measure_text_cached
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.widgets.label import UnifiedLabel
 
@@ -65,22 +67,22 @@ class Alert:
 
 # Pre-defined alert instances
 ALERT_STARTUP_PENDING = Alert(
-  text1="openpilot Unavailable",
-  text2="Waiting to start",
+  text1=tr_noop("openpilot Unavailable"),
+  text2=tr_noop("Waiting to start"),
   size=AlertSize.mid,
   status=AlertStatus.normal,
 )
 
 ALERT_CRITICAL_TIMEOUT = Alert(
-  text1="TAKE CONTROL IMMEDIATELY",
-  text2="System Unresponsive",
+  text1=tr_noop("TAKE CONTROL IMMEDIATELY"),
+  text2=tr_noop("System Unresponsive"),
   size=AlertSize.full,
   status=AlertStatus.critical,
 )
 
 ALERT_CRITICAL_REBOOT = Alert(
-  text1="System Unresponsive",
-  text2="Reboot Device",
+  text1=tr_noop("System Unresponsive"),
+  text2=tr_noop("Reboot Device"),
   size=AlertSize.full,
   status=AlertStatus.critical,
 )
@@ -293,8 +295,12 @@ class AlertRenderer(Widget):
   def _draw_text(self, alert: Alert, alert_layout: AlertLayout) -> None:
     icon_side = alert_layout.icon.side if alert_layout.icon is not None else None
 
-    # TODO: hack
-    alert_text1 = alert.text1.lower().replace('calibrating: ', 'calibrating:\n')
+    translated_title = tr(alert.text1)
+    alert_text1 = translated_title.lower()
+    if alert.alert_type in ('calibrationIncomplete/permanent', 'calibrationRecalibrating/permanent'):
+      title, _, progress = alert_text1.rpartition(' ')
+      if title and progress.endswith('%'):
+        alert_text1 = f"{title}\n{progress}"
     can_draw_second_line = False
     # TODO: there should be a common way to determine font size based on text length to maximize rect
     if len(alert_text1) <= 12:
@@ -308,6 +314,12 @@ class AlertRenderer(Widget):
 
     if icon_side is not None:
       font_size -= 10
+
+    if translated_title != alert.text1 and '\n' not in alert_text1:
+      font = gui_app.font(FontWeight.DISPLAY)
+      while font_size > 36 and measure_text_cached(font, alert_text1, font_size).x > alert_layout.text_rect.width:
+        font_size -= 2
+      can_draw_second_line = True
 
     color = rl.Color(255, 255, 255, int(255 * 0.9 * self._alpha_filter.x))
 
@@ -324,7 +336,7 @@ class AlertRenderer(Widget):
     self._alert_text1_label.set_alignment(TextAlignment.LEFT if icon_side != 'left' else TextAlignment.RIGHT)
     self._alert_text1_label.render(text_rect1)
 
-    alert_text2 = alert.text2.lower()
+    alert_text2 = tr(alert.text2).lower()
 
     # randomize chars and length for testing
     if DEBUG:

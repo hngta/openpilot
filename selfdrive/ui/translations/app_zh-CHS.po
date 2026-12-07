@@ -823,3 +823,864 @@ msgstr "✓ 已订阅"
 msgid "🔥 Firehose Mode 🔥"
 msgstr "🔥 Firehose 模式 🔥"
 
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "2. You must pay attention at all times."
+msgstr "2. 你必须始终集中注意力。"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "3. You must be ready to take over at any time."
+msgstr "3. 你必须随时准备接管车辆。"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "4. You are fully responsible for driving the car."
+msgstr "4. 你对车辆驾驶负全部责任。"
+
+#: selfdrive/selfdrived/events.py
+msgid "AEB: Risk of Collision"
+msgstr "自动紧急制动：有碰撞风险"
+
+#: selfdrive/selfdrived/events.py
+msgid "Adaptive Cruise Disabled"
+msgstr "自适应巡航已停用"
+
+#: selfdrive/selfdrived/events.py
+msgid "BRAKE!"
+msgstr "立即制动！"
+
+#: selfdrive/selfdrived/events.py
+msgid "Be ready to take over at any time"
+msgstr "请随时准备接管"
+
+#: selfdrive/selfdrived/events.py
+msgid "Bookmark Saved"
+msgstr "书签已保存"
+
+#: selfdrive/selfdrived/events.py
+msgid "Calibrating"
+msgstr "正在校准"
+
+#: selfdrive/selfdrived/events.py
+msgid "Calibrating: {progress:.0f}%"
+msgstr "正在校准： {progress:.0f}%"
+
+#: selfdrive/selfdrived/events.py
+msgid "Calibration Incomplete"
+msgstr "校准尚未完成"
+
+#: selfdrive/selfdrived/events.py
+msgid "Calibration Invalid"
+msgstr "校准无效"
+
+#: selfdrive/selfdrived/events.py
+msgid "Calibration Invalid: Remount Device & Recalibrate"
+msgstr "校准无效，请重新安装设备并校准"
+
+#: selfdrive/selfdrived/events.py
+msgid "Calibration in Progress"
+msgstr "正在校准"
+
+#: selfdrive/selfdrived/events.py
+msgid "Cancel Pressed"
+msgstr "已按下取消键"
+
+#: selfdrive/selfdrived/events.py
+msgid "Car Detected in Blindspot"
+msgstr "盲区有车"
+
+#: selfdrive/selfdrived/events.py
+msgid "Car in Blindspot"
+msgstr "盲区有车"
+
+#: selfdrive/selfdrived/events.py
+msgid "Changing Lanes"
+msgstr "正在变道"
+
+#: selfdrive/selfdrived/events.py
+msgid "Confirm Lane Change"
+msgstr "确认变道"
+
+#: selfdrive/selfdrived/events.py
+msgid "Controls Mismatch"
+msgstr "控制状态不一致"
+
+#: selfdrive/selfdrived/events.py
+msgid "Cruise Is Off"
+msgstr "巡航未开启"
+
+#: selfdrive/selfdrived/events.py
+msgid "DISENGAGE IMMEDIATELY"
+msgstr "请立即解除辅助驾驶"
+
+#: selfdrive/selfdrived/events.py
+msgid "Device Remount Detected: Recalibrating"
+msgstr "检测到设备重新安装，正在重新校准"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "Device must be registered with the comma.ai backend to pair."
+msgstr "请先在 comma.ai 注册此设备，再进行配对。"
+
+#: selfdrive/selfdrived/events.py
+msgid "Disable your car's stock LKAS to engage"
+msgstr "关闭原车车道保持后启用"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "Disengage to {action}"
+msgstr "请退出辅助驾驶后再{action}"
+
+#: selfdrive/selfdrived/events.py
+msgid "Door Open"
+msgstr "车门未关"
+
+#: selfdrive/selfdrived/events.py
+msgid "Drive Above {speed}"
+msgstr "请以高于 {speed} 的速度行驶"
+
+#: selfdrive/selfdrived/events.py
+msgid "Drive above {speed} to engage"
+msgstr "车速高于 {speed} 后可启用"
+
+#: selfdrive/selfdrived/events.py
+msgid "Drive to Calibrate"
+msgstr "请行驶以完成校准"
+
+#: selfdrive/selfdrived/events.py
+msgid "Driver Distracted"
+msgstr "驾驶员分心"
+
+#: selfdrive/selfdrived/events.py
+msgid "Driver Unresponsive"
+msgstr "驾驶员无响应"
+
+#: selfdrive/selfdrived/events.py
+msgid "Electronic Stability Control Active"
+msgstr "车身稳定控制已介入"
+
+#: selfdrive/selfdrived/events.py
+msgid "Electronic Stability Control Disabled"
+msgstr "车身稳定控制已关闭"
+
+#: selfdrive/selfdrived/events.py
+msgid "Emergency Braking: Risk of Collision"
+msgstr "紧急制动：有碰撞风险"
+
+#: selfdrive/selfdrived/events.py
+msgid "Enable your car's LKAS to engage"
+msgstr "开启原车车道保持后启用"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "Enabling this will switch to openpilot longitudinal control."
+msgstr "启用后将切换到 openpilot 的纵向控制。"
+
+#: selfdrive/selfdrived/events.py
+msgid "Excessive Actuation"
+msgstr "控制指令超限"
+
+#: selfdrive/selfdrived/events.py
+msgid "Gear not D"
+msgstr "挡位不在 D 挡"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "If it does not have a clear view of the driver, unplug and remount before continuing."
+msgstr "如果摄像头无法清楚拍到驾驶员，请断开设备电源并重新安装后再继续。"
+
+#: selfdrive/selfdrived/events.py
+msgid "Invalid LKAS setting"
+msgstr "车道保持设置不正确"
+
+#: selfdrive/selfdrived/events.py
+msgid "Lane Departure Detected"
+msgstr "车道偏离"
+
+#: selfdrive/selfdrived/events.py
+msgid "Model uncertain at this speed"
+msgstr "模型在当前车速下判断不确定"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "Next, we'll check if comma four can detect the driver properly."
+msgstr "接下来将检查 comma four 能否正确识别驾驶员。"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "On this car, openpilot defaults to the stock system's built-in ACC."
+msgstr "此车型默认使用原车的自适应巡航（ACC）。"
+
+#: selfdrive/selfdrived/events.py
+msgid "Parking Brake Engaged"
+msgstr "驻车制动已启用"
+
+#: selfdrive/selfdrived/events.py
+msgid "Pay Attention"
+msgstr "请集中注意力"
+
+#: selfdrive/selfdrived/events.py
+msgid "Pedal Pressed"
+msgstr "踏板已踩下"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "Please connect to Wi-Fi to complete initial pairing."
+msgstr "请连接 Wi-Fi 后完成首次配对。"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "Please connect to Wi-Fi to fetch your key."
+msgstr "请连接 Wi-Fi 以获取公钥。"
+
+#: selfdrive/selfdrived/events.py
+msgid "Press Resume"
+msgstr "请按 RES 恢复"
+
+#: selfdrive/selfdrived/events.py
+msgid "Press Resume to Exit Brake Hold"
+msgstr "按恢复键解除驻车保持"
+
+#: selfdrive/selfdrived/events.py
+msgid "Press Resume to Exit Standstill"
+msgstr "请按 RES 恢复行驶"
+
+#: selfdrive/selfdrived/events.py
+msgid "Press Set to Engage"
+msgstr "按 SET 键启用"
+
+#: selfdrive/selfdrived/events.py
+msgid "Recalibrating: {progress:.0f}%"
+msgstr "正在重新校准： {progress:.0f}%"
+
+#: selfdrive/selfdrived/events.py
+msgid "Release Brake to Engage"
+msgstr "松开刹车以启用"
+
+#: selfdrive/selfdrived/events.py
+msgid "Remount Detected: Recalibrating"
+msgstr "检测到设备重新安装，正在重新校准"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "Remount if your face is blocked, or driver monitoring has difficulty tracking your face."
+msgstr "如果面部被遮挡，或驾驶员监控难以跟踪面部，请重新安装设备。"
+
+#: selfdrive/selfdrived/events.py
+msgid "Resume Driving Manually"
+msgstr "请手动继续行驶"
+
+#: selfdrive/selfdrived/events.py
+msgid "Reverse"
+msgstr "倒档"
+
+#: selfdrive/selfdrived/events.py
+msgid ""
+"Reverse\n"
+"Gear"
+msgstr "倒档"
+
+#: selfdrive/selfdrived/events.py
+msgid "Reverse Gear"
+msgstr "倒档"
+
+#: selfdrive/selfdrived/events.py
+msgid "Risk of Collision"
+msgstr "有碰撞风险"
+
+#: selfdrive/selfdrived/events.py
+msgid "Seatbelt Unlatched"
+msgstr "未系安全带"
+
+#: selfdrive/selfdrived/events.py
+msgid "Slow down to engage"
+msgstr "减速后启用"
+
+#: selfdrive/selfdrived/events.py
+msgid "Speed Too High"
+msgstr "车速过高"
+
+#: selfdrive/selfdrived/events.py
+msgid "Speed too low"
+msgstr "车速过低"
+
+#: selfdrive/selfdrived/events.py
+msgid "Steer Assist Unavailable Below {speed}"
+msgstr "车速低于 {speed}，转向辅助不可用"
+
+#: selfdrive/selfdrived/events.py
+msgid "Steer Left"
+msgstr "轻转方向盘向左"
+
+#: selfdrive/selfdrived/events.py
+msgid "Steer Left to Start Lane Change Once Safe"
+msgstr "确认安全后，轻转方向盘向左变道"
+
+#: selfdrive/selfdrived/events.py
+msgid "Steer Right"
+msgstr "轻转方向盘向右"
+
+#: selfdrive/selfdrived/events.py
+msgid "Steer Right to Start Lane Change Once Safe"
+msgstr "确认安全后，轻转方向盘向右变道"
+
+#: selfdrive/selfdrived/events.py
+msgid "Steering Assist Temporarily Unavailable"
+msgstr "转向辅助暂时不可用"
+
+#: selfdrive/selfdrived/events.py
+msgid "Steering Pressed"
+msgstr "驾驶员正在转向"
+
+#: selfdrive/selfdrived/events.py
+msgid "Steering Temporarily Unavailable"
+msgstr "转向辅助暂不可用"
+
+#: selfdrive/selfdrived/events.py
+msgid "Stock AEB: Risk of Collision"
+msgstr "原车自动紧急制动：有碰撞风险"
+
+#: selfdrive/selfdrived/events.py
+msgid "Stock LKAS: Lane Departure Detected"
+msgstr "原车车道保持检测到偏离"
+
+#: selfdrive/selfdrived/events.py
+msgid "Switch to Traffic-Aware Cruise Control to engage"
+msgstr "切换到交通感知巡航后启用"
+
+#: selfdrive/selfdrived/events.py
+msgid "System Initializing"
+msgstr "系统正在初始化"
+
+#: selfdrive/selfdrived/events.py
+msgid "TAKE CONTROL"
+msgstr "请接管"
+
+#: selfdrive/selfdrived/events.py
+msgid "Take Control"
+msgstr "请接管"
+
+#: selfdrive/selfdrived/events.py
+msgid "Toggle stock LKAS on or off to engage"
+msgstr "切换原车车道保持开关后启用"
+
+#: selfdrive/selfdrived/events.py
+msgid "Touch Steering Wheel"
+msgstr "请握住方向盘"
+
+#: selfdrive/selfdrived/events.py
+msgid "Touch Steering Wheel: No Face Detected"
+msgstr "未检测到人脸，请握住方向盘"
+
+#: selfdrive/selfdrived/events.py
+msgid "Turn Exceeds Steering Limit"
+msgstr "转向超出辅助范围"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "Using Experimental mode is recommended with openpilot longitudinal control alpha."
+msgstr "使用 openpilot 纵向控制测试版时，建议开启实验模式。"
+
+#: selfdrive/selfdrived/events.py
+msgid "Vehicle Sensors Calibrating"
+msgstr "正在校准车辆传感器"
+
+#: selfdrive/selfdrived/events.py
+msgid "Vehicle Sensors Invalid"
+msgstr "车辆传感器异常"
+
+#: selfdrive/selfdrived/events.py
+msgid "Vehicle Steering Time Limit"
+msgstr "车辆转向辅助时限已到"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "WARNING: alpha longitudinal control may disable Automatic Emergency Braking (AEB)"
+msgstr "警告：实验性纵向控制可能禁用自动紧急制动（AEB）。"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid ""
+"accept\n"
+"terms"
+msgstr ""
+"接受\n"
+"条款"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "aggressive"
+msgstr "激进"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "allow data uploading"
+msgstr "允许上传数据"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "alpha longitudinal"
+msgstr "实验性纵向控制"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "always-on driver monitor"
+msgstr "始终监测驾驶员"
+
+#: selfdrive/ui/mici/layouts/settings/network/network_layout.py
+msgid "apn settings"
+msgstr "APN 设置"
+
+#: system/ui/mici_setup.py
+msgid ""
+"caution: installing\n"
+"3rd party software"
+msgstr ""
+"注意：正在安装\n"
+"第三方软件"
+
+#: selfdrive/ui/mici/layouts/settings/network/network_layout.py
+msgid "cellular metered"
+msgstr "限制蜂窝流量"
+
+#: system/ui/mici_setup.py
+msgid "choose software"
+msgstr "选择软件"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "connect"
+msgstr "连接"
+
+#: system/ui/mici_setup.py
+msgid ""
+"connect to\n"
+"continue"
+msgstr ""
+"连接网络\n"
+"以继续"
+
+#: system/ui/mici_setup.py
+msgid ""
+"connect to\n"
+"internet"
+msgstr ""
+"连接\n"
+"互联网"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "connected"
+msgstr "已连接"
+
+#: selfdrive/ui/mici/layouts/settings/network/__init__.py
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "connecting..."
+msgstr "正在连接…"
+
+#: system/ui/mici_setup.py
+msgid "custom software URL..."
+msgstr "自定义软件网址…"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid ""
+"decline &\n"
+"uninstall"
+msgstr ""
+"拒绝并\n"
+"卸载"
+
+#: selfdrive/ui/mici/layouts/settings/settings.py
+msgid "developer"
+msgstr "开发者"
+
+#: selfdrive/ui/mici/layouts/settings/settings.py
+msgid "device"
+msgstr "设备"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "device ID"
+msgstr "设备 ID"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "do you want to share video data for training?"
+msgstr "是否分享视频数据用于训练？"
+
+#: system/ui/mici_setup.py
+msgid "download failed"
+msgstr "下载失败"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "download update"
+msgstr "下载更新"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid ""
+"driver\n"
+"camera preview"
+msgstr "驾驶员摄像头预览"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "driver camera data"
+msgstr "驾驶员摄像头数据"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid ""
+"driver monitoring\n"
+"check"
+msgstr ""
+"驾驶员监控\n"
+"检查"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "driving personality"
+msgstr "驾驶风格"
+
+#: selfdrive/ui/mici/layouts/settings/network/network_layout.py
+msgid "edit"
+msgstr "编辑"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid ""
+"enable alpha\n"
+"longitudinal"
+msgstr "启用实验性纵向控制"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "enable openpilot"
+msgstr "启用 openpilot"
+
+#: selfdrive/ui/mici/layouts/settings/network/network_layout.py
+msgid "enable roaming"
+msgstr "启用数据漫游"
+
+#: selfdrive/ui/mici/layouts/settings/network/network_layout.py
+msgid "enable tethering"
+msgstr "启用移动热点"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "enabling alpha longitudinal"
+msgstr "启用实验性纵向控制"
+
+#: selfdrive/ui/mici/layouts/settings/network/network_layout.py
+msgid "enter APN..."
+msgstr "输入 APN…"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "enter GitHub username..."
+msgstr "输入 GitHub 用户名…"
+
+#: selfdrive/ui/mici/layouts/settings/network/network_layout.py
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "enter password..."
+msgstr "输入密码…"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "experimental mode"
+msgstr "实验模式"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "failed to update"
+msgstr "更新失败"
+
+#: selfdrive/ui/mici/layouts/settings/settings.py
+msgid "firehose"
+msgstr "数据共享"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "forgetting..."
+msgstr "正在移除…"
+
+#: system/ui/mici_setup.py
+msgid ""
+"how to restore to a\n"
+"factory state later"
+msgstr ""
+"如何恢复\n"
+"出厂状态"
+
+#: system/ui/mici_setup.py
+msgid "install openpilot"
+msgstr "安装 openpilot"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "joystick debug mode"
+msgstr "手柄调试模式"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "lane departure warnings"
+msgstr "车道偏离警告"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "language"
+msgstr "语言"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "lateral maneuver mode"
+msgstr "横向测试模式"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "longitudinal maneuver mode"
+msgstr "纵向测试模式"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "looking for driver"
+msgstr "正在查找驾驶员"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid ""
+"make sure comma\n"
+"four can see your face"
+msgstr ""
+"请确保 comma four\n"
+"能看到你的脸"
+
+#: selfdrive/ui/mici/layouts/settings/settings.py
+msgid "network"
+msgstr "网络"
+
+#: selfdrive/ui/mici/layouts/settings/network/network_layout.py
+msgid "network usage"
+msgstr "网络流量模式"
+
+#: system/ui/mici_setup.py
+msgid "next"
+msgstr "下一步"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "no, don't upload"
+msgstr "不上传"
+
+#: selfdrive/ui/mici/layouts/settings/network/__init__.py
+msgid "not connected"
+msgstr "未连接"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "not in range"
+msgstr "超出信号范围"
+
+#: selfdrive/ui/mici/layouts/settings/network/__init__.py
+msgid "obtaining IP..."
+msgstr "正在获取 IP 地址…"
+
+#: selfdrive/selfdrived/events.py
+msgid "openpilot Canceled"
+msgstr "openpilot 已退出"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "pair"
+msgstr "配对"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "paired"
+msgstr "已配对"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "power off"
+msgstr "关机"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "reboot"
+msgstr "重启"
+
+#: system/ui/mici_setup.py
+msgid ""
+"reboot\n"
+"device"
+msgstr ""
+"重启\n"
+"设备"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "record & upload driver camera"
+msgstr "录制并上传驾驶员摄像头视频"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "record & upload mic audio"
+msgstr "录制并上传麦克风音频"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "regulatory info"
+msgstr "法规信息"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "relaxed"
+msgstr "舒缓"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "reset"
+msgstr "重置"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "reset calibration"
+msgstr "重置校准"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid ""
+"review\n"
+"training guide"
+msgstr "查看使用教程"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "scroll to continue"
+msgstr "滑动以继续"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "searching for networks"
+msgstr "正在搜索网络"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "serial"
+msgstr "序列号"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid ""
+"slide to\n"
+"{action}"
+msgstr ""
+"滑动以\n"
+"{action}"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid ""
+"slide to apply\n"
+"and reboot"
+msgstr "滑动以应用语言并重启"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "slide to forget"
+msgstr "滑动以忘记网络"
+
+#: system/ui/mici_setup.py
+msgid ""
+"slide to install\n"
+"custom software"
+msgstr ""
+"滑动安装\n"
+"自定义软件"
+
+#: system/ui/mici_setup.py
+msgid ""
+"slide to install\n"
+"openpilot"
+msgstr ""
+"滑动安装\n"
+"openpilot"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "standard"
+msgstr "标准"
+
+#: system/ui/mici_setup.py
+msgid "start"
+msgstr "开始"
+
+#: selfdrive/ui/mici/layouts/settings/network/__init__.py
+msgid "starting"
+msgstr "正在启动"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "starting..."
+msgstr "正在启动…"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "subscribed"
+msgstr "已订阅"
+
+#: system/ui/mici_setup.py
+msgid ""
+"swipe down to go\n"
+"back and try again"
+msgstr ""
+"向下滑动返回\n"
+"并重试"
+
+#: system/ui/mici_setup.py
+msgid "swipe down to go back"
+msgstr "向下滑动返回"
+
+#: selfdrive/ui/mici/layouts/onboarding.py
+msgid "swipe for QR code"
+msgstr "滑动查看二维码"
+
+#: selfdrive/selfdrived/events.py
+msgid "take control"
+msgstr "请接管"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid ""
+"terms &\n"
+"conditions"
+msgstr "使用条款"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "tethering"
+msgstr "热点共享中"
+
+#: selfdrive/ui/mici/layouts/settings/network/network_layout.py
+msgid "tethering password"
+msgstr "热点密码"
+
+#: selfdrive/ui/mici/layouts/settings/settings.py
+msgid "toggles"
+msgstr "功能开关"
+
+#: selfdrive/selfdrived/events.py
+msgid "turn exceeds limit"
+msgstr "转向超出辅助范围"
+
+#: selfdrive/ui/mici/layouts/settings/developer.py
+msgid "ui debug mode"
+msgstr "界面调试模式"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "uninstall"
+msgstr "卸载"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "uninstall openpilot"
+msgstr "卸载 openpilot"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "unsupported"
+msgstr "不支持"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "up to date"
+msgstr "已是最新版本"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "update now"
+msgstr "立即更新"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "update openpilot"
+msgstr "更新 openpilot"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid ""
+"updater failed\n"
+"to respond"
+msgstr "更新服务未响应"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "upgrade to prime"
+msgstr "升级至 Prime"
+
+#: selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "use metric units"
+msgstr "使用公制单位"
+
+#: system/ui/mici_setup.py
+msgid ""
+"waiting for\n"
+"internet..."
+msgstr ""
+"正在等待\n"
+"网络连接…"
+
+#: selfdrive/ui/mici/layouts/settings/network/__init__.py
+msgid "wi-fi"
+msgstr "Wi-Fi"
+
+#: selfdrive/ui/mici/layouts/settings/network/wifi_ui.py
+msgid "wrong password"
+msgstr "密码错误"
+
+#: system/ui/mici_setup.py
+msgid "• It has not been tested by comma."
+msgstr "• 此软件未经 comma 测试。"
+
+#: system/ui/mici_setup.py
+msgid "• It may damage your device and/or vehicle."
+msgstr "• 此软件可能损坏设备或车辆。"
+
+#: system/ui/mici_setup.py
+msgid "• It may not comply with safety standards."
+msgstr "• 此软件可能不符合安全标准。"
+
+#: selfdrive/ui/mici/layouts/settings/device.py
+msgid "Please connect to Wi-Fi to update."
+msgstr "请连接 Wi-Fi 后再更新。"
