@@ -21,10 +21,10 @@ function agnos_init {
   if agnos_update_required "$(< /VERSION)"; then
     AGNOS_PY="$DIR/system/hardware/tici/agnos.py"
     MANIFEST="$DIR/$AGNOS_MANIFEST"
-    if "$AGNOS_PY" --verify "$MANIFEST"; then
+    if "$AGNOS_PY" --verify "$MANIFEST" 2> >(tee -a /tmp/agnos_update.log >&2); then
       sudo reboot
     else
-      "$DIR/system/hardware/tici/updater" "$AGNOS_PY" "$MANIFEST"
+      "$DIR/system/hardware/tici/updater" "$AGNOS_PY" "$MANIFEST" 2> >(tee -a /tmp/agnos_update.log >&2)
     fi
     # Never start manager against the old OS if reboot or the updater returns.
     if [ "$AGNOS_MODERN" = "1" ]; then
