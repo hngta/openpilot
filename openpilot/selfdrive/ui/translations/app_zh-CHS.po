@@ -28,14 +28,6 @@ msgstr "--"
 msgid "1 year of drive storage"
 msgstr "1 年行驶数据存储"
 
-#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
-msgid "1. sunnypilot is a driver assistance system."
-msgstr "1. sunnypilot 是驾驶辅助系统。"
-
-#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
-msgid "2. You must pay attention at all times."
-msgstr "2. 你必须始终集中注意力。"
-
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "24/7 LTE connectivity"
 msgstr "全天候 LTE 连接"
@@ -44,17 +36,9 @@ msgstr "全天候 LTE 连接"
 msgid "2G"
 msgstr "2G"
 
-#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
-msgid "3. You must be ready to take over at any time."
-msgstr "3. 你必须随时准备接管车辆。"
-
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "3G"
 msgstr "3G"
-
-#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
-msgid "4. You are fully responsible for driving the car."
-msgstr "4. 你对车辆驾驶负全部责任。"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "5G"
@@ -104,6 +88,10 @@ msgstr "自动紧急制动：有碰撞风险"
 msgid "APN Setting"
 msgstr "APN 设置"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Above 20 mph (32 km/h), signal and nudge the wheel to initiate."
+msgstr "车速超过 20 mph（32 km/h）时，打开转向灯并轻推方向盘即可发起辅助变道。"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
 msgid "Access the device remotely using your SSH keys."
 msgstr "使用 SSH 公钥远程访问设备。"
@@ -127,6 +115,10 @@ msgstr ""
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Adjust the Max Speed"
 msgstr "调整最高速度"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Adjust the max speed using your cruise control buttons."
+msgstr "使用车辆的巡航控制按钮调整最高车速。"
 
 #: openpilot/sunnypilot/selfdrive/selfdrived/events.py
 msgid "Adjusting to {speed} {unit} speed limit"
@@ -318,6 +310,10 @@ msgstr "正在变道"
 msgid "Changing this setting will restart sunnypilot if the car is powered on."
 msgstr "车辆已通电时，更改此设置会重启 sunnypilot。"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Check the lane is clear. Once started, sunnypilot won't stop for other cars."
+msgstr "请先确认目标车道安全无阻。变道一旦开始，sunnypilot 不会因为有其他车辆而中止变道。"
+
 #: openpilot/selfdrive/selfdrived/alerts_offroad.json
 msgid "Chestnut USB link is slow. Check the USB cable. The current speed is %1."
 msgstr "Chestnut 的 USB 连接速度较低。请检查 USB 线缆。当前速度为 %1。"
@@ -449,6 +445,10 @@ msgstr "设备过热。系统将在冷却后启动。当前内部部件温度：
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Disable your car's stock LKAS to engage"
 msgstr "关闭原车车道保持后启用"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Disengage at any time by pressing the brake or your car's cancel button."
+msgstr "您可以随时踩下制动踏板或按下车辆的取消按钮来退出辅助驾驶。"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Disengage on Accelerator Pedal"
@@ -619,6 +619,10 @@ msgstr "启用后将切换到 openpilot 的纵向控制。"
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Engage openpilot"
 msgstr "启用 openpilot"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Engage sunnypilot with your cruise control buttons."
+msgstr "使用车辆的巡航控制按钮启用 sunnypilot。"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
 msgid "Ensure you're connected to the internet and try again."
@@ -811,8 +815,8 @@ msgid "IP Address"
 msgstr "IP 地址"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
-msgid "If it does not have a clear view of the driver, unplug and remount before continuing."
-msgstr "如果摄像头无法清楚拍到驾驶员，请断开设备电源并重新安装后再继续。"
+msgid "If it does not have a clear view of the driver, unplug and remount."
+msgstr "如果摄像头无法清楚拍到驾驶员，请断开设备电源并重新安装。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "If no triangle is present, your car may be using its stock ACC system, and some openpilot features may not be available."
@@ -857,6 +861,18 @@ msgstr "安装更新"
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Invalid LKAS setting"
 msgstr "车道保持设置不正确"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "It can assist with steering, accelerating, and braking."
+msgstr "它可以辅助转向、加速和制动。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "It can slow for curves, stop for stop signs, stop for red lights, and more."
+msgstr "它可以在弯道减速、遇停车标志或红灯时停车等。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "It works with an attentive driver, not without one. You must be ready to take over at all times."
+msgstr "使用系统时，驾驶员必须保持专注，并随时准备接管车辆。"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Join our Community Forum at https://community.sunnypilot.ai and reach out to a moderator if you have issues"
@@ -997,8 +1013,8 @@ msgid "Network"
 msgstr "网络"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
-msgid "Next, we'll check if comma four can detect the driver properly."
-msgstr "接下来将检查 comma four 能否正确识别驾驶员。"
+msgid "Next, we'll confirm comma four can see you."
+msgstr "接下来将确认 comma four 能否看到您。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "No"
@@ -1036,6 +1052,10 @@ msgstr "确定"
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "ONLINE"
 msgstr "在线"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "On certain supported cars, sunnypilot controls your speed."
+msgstr "在部分受支持的车型上，sunnypilot 可以控制车速。"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
 msgid "On this car, openpilot defaults to the stock system's built-in ACC."
@@ -1369,6 +1389,10 @@ msgstr "未系安全带"
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "See other cars during a lane change."
 msgstr "在变道时识别其他车辆。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "See your car's manual for info and limits that may apply."
+msgstr "请查阅车辆手册，了解相关说明和可能适用的限制。"
 
 #: openpilot/system/ui/widgets/option_dialog.py
 msgid "Select"
@@ -1789,6 +1813,10 @@ msgstr "达到合适车速并准备启用 openpilot 时，打开巡航控制并�
 msgid "When you encounter a potentially unsafe situation or need to exit a highway, disengage openpilot by pressing the brake pedal."
 msgstr "遇到潜在危险或需要驶离高速公路时，请踩下制动踏板退出 openpilot。"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "While engaged, you can override the accelerator and steering at any time."
+msgstr "启用后，您可以随时接管油门和转向。"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "While openpilot is engaged, you may keep your hands on the wheel to override steering controls."
 msgstr "openpilot 启用时，你可以握住并转动方向盘以接管转向。"
@@ -1940,6 +1968,12 @@ msgstr ""
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "cellular metered"
 msgstr "限制蜂窝流量"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid ""
+"changing\n"
+"lanes"
+msgstr "辅助变道"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/software.py
 msgid "check for update"
@@ -2144,6 +2178,12 @@ msgstr "启用移动热点"
 msgid "enabling alpha longitudinal"
 msgstr "启用实验性纵向控制"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid ""
+"engaging\n"
+"sunnypilot"
+msgstr "启用 sunnypilot"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "enter APN..."
 msgstr "输入 APN…"
@@ -2314,6 +2354,7 @@ msgstr "网络流量模式"
 msgid "never"
 msgstr "从不"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 #: openpilot/system/ui/mici_setup.py
 msgid "next"
 msgstr "下一步"
@@ -2333,6 +2374,10 @@ msgstr "无 SIM 卡"
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "no, don't upload"
 msgstr "不上传"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "not a self-driving car"
+msgstr "不是自动驾驶系统"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/__init__.py
 msgid "not connected"
@@ -2437,6 +2482,10 @@ msgstr "进度"
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "queued"
 msgstr "排队中"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "read more about openpilot limitations"
+msgstr "了解 openpilot 的使用限制"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/device/device_layout.py
 msgid "reboot"
@@ -2645,9 +2694,25 @@ msgstr "sunnypilot 纵向控制（Alpha）"
 msgid "sunnypilot Unavailable"
 msgstr "sunnypilot 暂不可用"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "sunnypilot adaptive cruise control"
+msgstr "sunnypilot 自适应巡航"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "sunnypilot can perform assisted lane changes."
+msgstr "sunnypilot 可以辅助变道。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "sunnypilot is a driver assistance system."
+msgstr "sunnypilot 是驾驶辅助系统。"
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "sunnypilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart sunnypilot if the car is powered on."
 msgstr "sunnypilot 会持续校准，通常无需重置。车辆已通电时，重置校准会重启 sunnypilot。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "sunnypilot is not a self-driving car. You are fully responsible for driving the car."
+msgstr "sunnypilot 不是自动驾驶系统。您对车辆驾驶负全部责任。"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "sunnypilot learns to drive by watching humans, like you, drive."
@@ -2668,8 +2733,12 @@ msgid "sunnypilot requires the device to be mounted within 4° left or right and
 msgstr "sunnypilot 要求设备安装角度左右各不超过 4°、向上不超过 5°、向下不超过 9°。"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
-msgid "sunnypilot uses the cabin camera to check if the driver is distracted."
-msgstr "sunnypilot 使用车内摄像头检测驾驶员是否分心。"
+msgid "sunnypilot uses the cabin camera to monitor driver attentiveness."
+msgstr "sunnypilot 使用车内摄像头监测驾驶员是否专注。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "sunnypilot uses your set speed as a maximum, not a target speed to drive."
+msgstr "sunnypilot 将您设置的车速作为上限，而不是目标行驶速度。"
 
 #: openpilot/system/ui/mici_setup.py
 msgid ""
@@ -2805,8 +2874,8 @@ msgstr ""
 "网络连接…"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
-msgid "what is sunnypilot?"
-msgstr "什么是 sunnypilot？"
+msgid "welcome to sunnypilot"
+msgstr "欢迎使用 sunnypilot"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/__init__.py
 msgid "wi-fi"

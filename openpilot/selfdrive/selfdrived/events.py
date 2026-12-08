@@ -101,6 +101,8 @@ def calibration_incomplete_alert(CP: car.CarParams, CS: car.CarState, sm: messag
 
 def too_distracted_alert(CP: car.CarParams, CS: car.CarState, sm: messaging.SubMaster, metric: bool, soft_disable_time: int, personality) -> Alert:
   if sm['driverMonitoringState'].lockout:
+    if sm['driverMonitoringState'].lockoutUntilRestart:
+      return NoEntryAlert("Too Distracted", "Unavailable Until Restart", priority=Priority.HIGH)
     mins_left = sm['driverMonitoringState'].lockoutMinutesRemaining
     remaining = trn("{minutes} minute Left", "{minutes} minutes Left", mins_left).format(minutes=mins_left)
     return NoEntryAlert(tr_noop("Too Distracted"), remaining, priority=Priority.HIGH)
@@ -325,6 +327,14 @@ EVENTS: dict[int, dict[str, Alert | AlertCallbackType]] = {
       tr_noop("Risk of Collision"),
       AlertStatus.critical, AlertSize.full,
       Priority.HIGHEST, VisualAlert.fcw, AudibleAlert.warningSoft, 2.),
+  },
+
+  EventName.sleepWarning: {
+    ET.PERMANENT: Alert(
+      "PAY ATTENTION",
+      "Sleep Detected",
+      AlertStatus.userPrompt, AlertSize.full,
+      Priority.HIGH, VisualAlert.steerRequired, AudibleAlert.prompt, 3.),
   },
 
   EventName.ldw: {

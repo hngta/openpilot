@@ -62,9 +62,9 @@ class TrainingGuidePreDMTutorial(NavScroller):
     self._scroller.add_widgets([
       GreyBigButton(tr("driver monitoring\ncheck"), tr("scroll to continue"),
                     gui_app.texture("icons_mici/setup/green_dm.png", 64, 64)),
-      GreyBigButton("", tr("Next, we'll check if comma four can detect the driver properly.")),
-      GreyBigButton("", tr("sunnypilot uses the cabin camera to check if the driver is distracted.")),
-      GreyBigButton("", tr("If it does not have a clear view of the driver, unplug and remount before continuing.")),
+      GreyBigButton("", tr("Next, we'll confirm comma four can see you.")),
+      GreyBigButton("", tr("sunnypilot uses the cabin camera to monitor driver attentiveness.")),
+      GreyBigButton("", tr("If it does not have a clear view of the driver, unplug and remount.")),
       continue_button,
     ])
 
@@ -244,33 +244,97 @@ class TrainingGuideAttentionNotice(Scroller):
   def __init__(self, continue_callback: Callable[[], None]):
     super().__init__()
 
-    continue_button = BigPillButton("next")
+    continue_button = BigPillButton(tr("next"))
     continue_button.set_click_callback(continue_callback)
 
     self._scroller.add_widgets([
-      GreyBigButton(tr("what is sunnypilot?"), tr("scroll to continue"),
+      GreyBigButton(tr("welcome to sunnypilot"), tr("scroll to continue"),
                     gui_app.texture("icons_mici/setup/green_info.png", 64, 64)),
-      GreyBigButton("", tr("1. sunnypilot is a driver assistance system.")),
-      GreyBigButton("", tr("2. You must pay attention at all times.")),
-      GreyBigButton("", tr("3. You must be ready to take over at any time.")),
-      GreyBigButton("", tr("4. You are fully responsible for driving the car.")),
+      GreyBigButton("", tr("sunnypilot is a driver assistance system.")),
+      GreyBigButton("", tr("It can assist with steering, accelerating, and braking.")),
+      GreyBigButton("", tr("It works with an attentive driver, not without one. You must be ready to take over at all times.")),
+      GreyBigButton("", tr("sunnypilot is not a self-driving car. You are fully responsible for driving the car."),
+                    underline=tr("not a self-driving car")),
+      continue_button,
+    ])
+
+
+class TrainingGuideEngage(NavScroller):
+  def __init__(self, continue_callback: Callable[[], None]):
+    super().__init__()
+
+    continue_button = BigPillButton(tr("next"))
+    continue_button.set_click_callback(continue_callback)
+
+    self._scroller.add_widgets([
+      GreyBigButton(tr("engaging\nsunnypilot"), tr("scroll to continue"),
+                    gui_app.texture("icons_mici/wheel.png", 64, 64)),
+      GreyBigButton("", tr("Engage sunnypilot with your cruise control buttons."),
+                    gui_app.texture("icons_mici/offroad_alerts/green_wheel.png", 64, 64)),
+      GreyBigButton("", tr("While engaged, you can override the accelerator and steering at any time.")),
+      GreyBigButton("", tr("Disengage at any time by pressing the brake or your car's cancel button.")),
+      GreyBigButton("", tr("See your car's manual for info and limits that may apply.")),
+      GreyBigButton(tr("read more about openpilot limitations"), tr("swipe for QR code"),
+                    gui_app.texture("icons_mici/setup/small_slider/slider_arrow.png", 64, 56, flip_x=True)),
+      QRCodeWidget("https://docs.comma.ai/limitations"),
+      continue_button,
+    ])
+
+
+class TrainingGuideLaneChange(NavScroller):
+  def __init__(self, continue_callback: Callable[[], None]):
+    super().__init__()
+
+    continue_button = BigPillButton(tr("next"))
+    continue_button.set_click_callback(continue_callback)
+
+    self._scroller.add_widgets([
+      GreyBigButton(tr("changing\nlanes"), tr("scroll to continue"),
+                    gui_app.texture("icons_mici/onroad/turn_signal_left.png", 69, 64, flip_x=True)),
+      GreyBigButton("", tr("sunnypilot can perform assisted lane changes.")),
+      GreyBigButton("", tr("Above 20 mph (32 km/h), signal and nudge the wheel to initiate.")),
+      GreyBigButton("", tr("Check the lane is clear. Once started, sunnypilot won't stop for other cars."),
+                    gui_app.texture("icons_mici/onroad/blind_spot_left.png", 64, 64)),
+      continue_button,
+    ])
+
+
+class TrainingGuideMaxSpeed(NavScroller):
+  def __init__(self, continue_callback: Callable[[], None]):
+    super().__init__()
+
+    continue_button = BigPillButton(tr("next"))
+    continue_button.set_click_callback(continue_callback)
+
+    self._scroller.add_widgets([
+      GreyBigButton(tr("sunnypilot adaptive cruise control"), tr("scroll to continue"),
+                    gui_app.texture("icons_mici/longitudinal/speed_dial.png", 75, 64)),
+      GreyBigButton("", tr("On certain supported cars, sunnypilot controls your speed.")),
+      GreyBigButton("", tr("sunnypilot uses your set speed as a maximum, not a target speed to drive.")),
+      GreyBigButton("", tr("It can slow for curves, stop for stop signs, stop for red lights, and more.")),
+      GreyBigButton("", tr("Adjust the max speed using your cruise control buttons.")),
       continue_button,
     ])
 
 
 class TrainingGuide(NavWidget):
-  def __init__(self, completed_callback: Callable[[], None]):
+  def __init__(self, completed_callback: Callable[[], None], skip_dm: bool = False):
     super().__init__()
 
-    self._steps = [
-      TrainingGuideAttentionNotice(continue_callback=lambda: gui_app.push_widget(self._steps[1])),
-      TrainingGuidePreDMTutorial(continue_callback=lambda: gui_app.push_widget(self._steps[2])),
-      TrainingGuideDMTutorial(continue_callback=lambda: gui_app.push_widget(self._steps[3])),
-      TrainingGuideRecordFront(continue_callback=completed_callback),
-    ]
+    def next_step(i: int) -> Callable[[], None]:
+      return lambda: gui_app.push_widget(self._steps[i]) if i < len(self._steps) else completed_callback()
+
+    steps: list[Callable[..., Widget]] = [TrainingGuideAttentionNotice, TrainingGuideEngage, TrainingGuideMaxSpeed, TrainingGuideLaneChange]
+    if not skip_dm:
+      steps += [TrainingGuidePreDMTutorial, TrainingGuideDMTutorial, TrainingGuideRecordFront]
+    self._steps: list[Widget] = [step(continue_callback=next_step(i + 1)) for i, step in enumerate(steps)]
 
     self._child(self._steps[0])
     self._steps[0].set_enabled(lambda: self.enabled and not self.is_dismissing)  # for nav stack
+
+  @property
+  def first_step(self) -> Widget:
+    return self._steps[0]
 
   def _render(self, _):
     self._steps[0].render(self._rect)
@@ -342,7 +406,9 @@ class OnboardingWindow(Widget):
       on_decline=self._on_sunnylink_declined,
     )
 
-    self._training_guide = TrainingGuide(completed_callback=self._on_completed_training)
+    # the driver monitoring setup didn't change, so skip it if any previous version of the guide was completed
+    skip_dm = ui_state.params.get("CompletedTrainingVersion") not in (None, "0")
+    self._training_guide = TrainingGuide(completed_callback=self._on_completed_training, skip_dm=skip_dm)
     self._training_guide.set_enabled(lambda: self.enabled)  # for nav stack
 
     self._needs_initial_push = False
