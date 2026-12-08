@@ -188,6 +188,15 @@ set_model_fingerprint() {
   fi
 }
 
+function setup_agnos_pythonpath {
+  if [ "$AGNOS_MODERN" = "1" ] && [ "$(< /VERSION)" = "19.4" ] &&
+     ! python3 -c 'import serial' 2>/dev/null; then
+    # pyserial is pure Python and can be imported directly from its wheel.
+    export AGNOS_SERIAL_WHEEL="$DIR/system/hardware/tici/wheels/pyserial-3.5-py2.py3-none-any.whl"
+    export PYTHONPATH="$PYTHONPATH:$AGNOS_SERIAL_WHEEL"
+  fi
+}
+
 function launch {
   # Remove orphaned git lock if it exists on boot
   [ -f "$DIR/.git/index.lock" ] && rm -f $DIR/.git/index.lock
@@ -229,6 +238,7 @@ function launch {
   # handle pythonpath
   ln -sfn $(pwd) /data/pythonpath
   export PYTHONPATH="$PWD"
+  setup_agnos_pythonpath
 
   # hardware specific init
   if [ -f /AGNOS ]; then
