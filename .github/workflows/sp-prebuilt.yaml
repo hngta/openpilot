@@ -25,6 +25,20 @@ jobs:
           fetch-depth: 1
           submodules: recursive
           persist-credentials: false
+      - name: Resolve SunnyConf and SunnyLink development branches
+        run: |
+          sunnyconf=openpilot/sunnyconf
+          sunnyconf_branch=$(git config -f .gitmodules --get submodule.sunnyconf.branch)
+          git -C "$sunnyconf" fetch --depth=1 origin "refs/heads/$sunnyconf_branch"
+          git -C "$sunnyconf" checkout --detach FETCH_HEAD
+          git -C "$sunnyconf" submodule sync -- sunnylink
+          git -C "$sunnyconf" submodule update --init -- sunnylink
+          sunnylink="$sunnyconf/sunnylink"
+          sunnylink_branch=$(git -C "$sunnyconf" config -f .gitmodules --get submodule.sunnylink.branch)
+          git -C "$sunnylink" fetch --depth=1 origin "refs/heads/$sunnylink_branch"
+          git -C "$sunnylink" checkout --detach FETCH_HEAD
+          git -C "$sunnyconf" log -1 --oneline
+          git -C "$sunnylink" log -1 --oneline
       - run: ./lfs.py pull --exclude=''
 
       - name: Import the AGNOS system image this commit pins
