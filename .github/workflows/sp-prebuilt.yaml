@@ -25,10 +25,6 @@ jobs:
           fetch-depth: 1
           submodules: recursive
           persist-credentials: false
-      - name: Use SunnyConf main
-        run: |
-          git submodule update --remote -- openpilot/sunnyconf
-          git -C openpilot/sunnyconf log -1 --oneline
       - run: ./lfs.py pull --exclude=''
 
       - name: Import the AGNOS system image this commit pins
@@ -88,19 +84,19 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 10.28.1
-          package_json_file: openpilot/sunnylink/package.json
+          package_json_file: openpilot/sunnyconf/sunnylink/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22.16.0
           cache: pnpm
-          cache-dependency-path: openpilot/sunnylink/pnpm-lock.yaml
+          cache-dependency-path: openpilot/sunnyconf/sunnylink/pnpm-lock.yaml
 
       - name: Build and stage SunnyLink Offline
-        working-directory: openpilot/sunnylink
+        working-directory: openpilot/sunnyconf/sunnylink
         run: |
           pnpm install --frozen-lockfile
           pnpm build:offline
-          install -m 0644 build-offline/SunnyLink-Offline.html "$BUILD_DIR/openpilot/sunnypilot/sunnylink/SunnyLink-Offline.html"
+          install -m 0644 build-offline/SunnyLink-Offline.html "$BUILD_DIR/openpilot/sunnyconf/SunnyLink-Offline.html"
 
       - name: Strip release tree
         run: |
@@ -147,10 +143,9 @@ jobs:
         run: |
           test -f "$BUILD_DIR/prebuilt"
           test -s "$BUILD_DIR/openpilot/sunnyconf/daemon/main.py"
-          test -s "$BUILD_DIR/openpilot/sunnypilot/sunnylink/offline_web.py"
-          test -s "$BUILD_DIR/openpilot/sunnypilot/sunnylink/SunnyLink-Offline.html"
-          cmp openpilot/sunnylink/build-offline/SunnyLink-Offline.html "$BUILD_DIR/openpilot/sunnypilot/sunnylink/SunnyLink-Offline.html"
-          test ! -e "$BUILD_DIR/openpilot/sunnylink"
+          test -s "$BUILD_DIR/openpilot/sunnyconf/SunnyLink-Offline.html"
+          cmp openpilot/sunnyconf/sunnylink/build-offline/SunnyLink-Offline.html "$BUILD_DIR/openpilot/sunnyconf/SunnyLink-Offline.html"
+          test ! -e "$BUILD_DIR/openpilot/sunnyconf/sunnylink"
           font=openpilot/selfdrive/assets/fonts/NotoSansCJKsc-Regular.otf
           cmp "$font" "$BUILD_DIR/$font"
           test "$(head -c 4 "$BUILD_DIR/$font")" = OTTO

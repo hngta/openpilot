@@ -12,7 +12,6 @@ from openpilot.common.hardware.hw import Paths
 from openpilot.sunnypilot.mapd.mapd_manager import MAPD_PATH
 
 from openpilot.sunnypilot.models.helpers import get_active_model_runner
-from openpilot.sunnypilot.sunnylink.offline_web import OFFLINE_HTML
 from openpilot.sunnypilot.sunnylink.utils import sunnylink_need_register, sunnylink_ready, use_sunnylink_uploader
 
 WEBCAM = os.getenv("USE_WEBCAM") is not None
@@ -203,7 +202,5 @@ if os.path.exists("../../third_party/copyparty/copyparty-sfx.py"):
 # Register the daemon only when the submodule has been checked out.
 if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "sunnyconf", "daemon", "main.py")):
   procs.append(PythonProcess("sunnyconf", "openpilot.sunnypilot.sunnyconf_launcher", always_run))
-  if OFFLINE_HTML.is_file():
-    procs.append(PythonProcess("sunnylink_offline", "openpilot.sunnypilot.sunnylink.offline_web", always_run))
 
 managed_processes = {p.name: p for p in procs}

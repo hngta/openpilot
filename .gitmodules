@@ -23,9 +23,4 @@
 [submodule "sunnyconf"]
   path = openpilot/sunnyconf
   url = https://github.com/hngta/sunnyconf.git
-  branch = main
-
-[submodule "openpilot/sunnylink"]
-	path = openpilot/sunnylink
-  url = https://github.com/hngta/sunnylink.git
   branch = dev
