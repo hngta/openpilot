@@ -105,11 +105,13 @@ class TextAlignmentVertical(IntEnum):
   BOTTOM = 2
 
 
-def font_fallback(font: rl.Font) -> rl.Font:
-  """Use a Noto fallback for languages not covered by Inter."""
-  if multilang.requires_font_fallback() and font is not gui_app.font(FontWeight.UNIFONT):
-    return gui_app.fallback_font()
-  return font
+def font_fallback(font: rl.Font, text: str) -> rl.Font:
+  """Use Noto for fallback locales without replacing ASCII brand lettering."""
+  if not multilang.requires_font_fallback() or font is gui_app.font(FontWeight.UNIFONT):
+    return font
+  if text.isascii() and font is gui_app.font(FontWeight.AUDIOWIDE):
+    return font
+  return gui_app.fallback_font()
 
 
 class MousePos(NamedTuple):
@@ -717,7 +719,7 @@ class GuiApplication(GuiApplicationExt):
     orig_draw_text_ex = vars(rl).setdefault("_orig_draw_text_ex", rl.draw_text_ex)
 
     def _draw_text_ex_scaled(font, text, position, font_size, spacing, tint):
-      font = font_fallback(font)
+      font = font_fallback(font, text)
       return orig_draw_text_ex(font, text, position, font_size * FONT_SCALE, spacing, tint)
 
     vars(rl).update(draw_text_ex=_draw_text_ex_scaled)
