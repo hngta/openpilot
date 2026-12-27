@@ -18,7 +18,7 @@ OFFROAD_ALERTS_FILE = "openpilot/selfdrive/selfdrived/alerts_offroad.json"
 
 
 def build_catalog():
-  files = list(ALERT_SOURCES)
+  files = [*ALERT_SOURCES, "openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py"]
   for root, _, filenames in chain(os.walk(SYSTEM_UI_DIR),
                                   os.walk(os.path.join(str(UI_DIR), "widgets")),
                                   os.walk(os.path.join(str(UI_DIR), "layouts")),

@@ -8,6 +8,7 @@ from openpilot.common.basedir import BASEDIR
 from openpilot.system.ui.lib.application import FontWeight, gui_app
 from openpilot.system.ui.lib.multilang import tr, tr_noop
 from openpilot.system.ui.lib.text_measure import measure_text_cached
+from openpilot.system.ui.lib.wrap_text import wrap_text
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.widgets.button import Button
 from openpilot.selfdrive.ui import UI_BORDER_SIZE
@@ -94,6 +95,15 @@ def _wrap(paragraph: Paragraph, font_size: int, max_width: float) -> list[list[t
   line_width = 0.
   for text, span in words:
     w = width(text, span)
+    # A translated sentence without spaces can be wider than the entire panel.
+    if w > max_width > 0:
+      if line:
+        lines.append(line)
+      chunks = wrap_text(_font(span.bold), text, font_size, max_width)
+      lines.extend([(part, span)] for part in chunks[:-1])
+      line = [(chunks[-1], span)]
+      line_width = width(chunks[-1], span)
+      continue
     if line:
       # spaces between words of one span take its style, e.g. continuous underline
       space = (" ", span if line[-1][1] is span else Span(" "))

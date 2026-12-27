@@ -61,6 +61,7 @@ msgid "<br><br>Steering lag calibration is {}% complete."
 msgstr "<br><br>转向延迟校准已完成 {}%。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "A driver assistance system is not a self-driving car."
 msgstr "驾驶辅助系统无法代替驾驶员驾驶。"
 
@@ -89,6 +90,7 @@ msgid "APN Setting"
 msgstr "APN 设置"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "Above 20 mph (32 km/h), signal and nudge the wheel to initiate."
 msgstr "车速超过 20 mph（32 km/h）时，打开转向灯并轻推方向盘即可发起辅助变道。"
 
@@ -141,6 +143,7 @@ msgid "Allow cellular data roaming."
 msgstr "允许使用蜂窝数据漫游。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Alongside this path, lane lines are displayed in white and road edges are displayed in red."
 msgstr "行驶路径两侧以白色显示车道线，以红色显示道路边缘。"
 
@@ -177,6 +180,7 @@ msgid "Automatic Lane Centering is OFF"
 msgstr "车道居中辅助已关闭"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Avoid construction barriers, cones, or pedestrians."
 msgstr "避开施工护栏、锥桶或行人。"
 
@@ -199,10 +203,12 @@ msgid "Become a comma prime member at connect.comma.ai"
 msgstr "前往 connect.comma.ai 成为 comma prime 会员"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Before we continue, please confirm the following:"
 msgstr "继续之前，请确认以下事项："
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Begin Training"
 msgstr "开始培训"
 
@@ -221,6 +227,10 @@ msgstr "openpilot 将辅助转向并控制与前车的距离，踩下制动踏�
 #: openpilot/sunnypilot/selfdrive/selfdrived/events.py
 msgid "Brake Hold Active"
 msgstr "驻车保持已生效"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Braking or pressing cancel disengages speed control."
+msgstr "制动或按下取消按钮会退出车速控制。"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "CHANGE"
@@ -299,6 +309,7 @@ msgid "Change Language"
 msgstr "更改语言"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Change lanes with driver assistance."
 msgstr "使用驾驶辅助变道。"
 
@@ -311,6 +322,7 @@ msgid "Changing this setting will restart sunnypilot if the car is powered on."
 msgstr "车辆已通电时，更改此设置会重启 sunnypilot。"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "Check the lane is clear. Once started, sunnypilot won't stop for other cars."
 msgstr "请先确认目标车道安全无阻。变道一旦开始，sunnypilot 不会因为有其他车辆而中止变道。"
 
@@ -358,6 +370,10 @@ msgstr "确认变道"
 msgid "Congratulations! You have completed openpilot training."
 msgstr "恭喜！你已完成 openpilot 驾驶培训。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Congratulations! You have completed sunnypilot training."
+msgstr "恭喜！你已完成 sunnypilot 培训。"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Connect it to a good USB-C adapter and Wi-Fi."
 msgstr "将设备接到合适的 USB-C 电源，并连接 Wi-Fi。"
@@ -393,6 +409,10 @@ msgstr "启动时巡航处于开启状态"
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Current Version"
 msgstr "当前版本"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Cyan: Steering Only (MADS)"
+msgstr "青色：仅辅助转向（MADS）"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "DISENGAGE IMMEDIATELY"
@@ -458,6 +478,10 @@ msgstr "踩下加速踏板时脱离"
 msgid "Disengage openpilot"
 msgstr "退出 openpilot"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Disengage sunnypilot"
+msgstr "退出 sunnypilot"
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Disengage to Power Off"
 msgstr "脱离以关机"
@@ -479,8 +503,13 @@ msgid "Display speed in km/h instead of mph."
 msgstr "以 km/h 显示速度（非 mph）。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Distracted Driving"
 msgstr "分心驾驶"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "Distracted driving triggers alerts, lockout, and deceleration on supported cars."
+msgstr "分心驾驶会触发警报、禁止再次启用系统，并在支持的车型上触发减速。"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Dongle ID"
@@ -517,6 +546,7 @@ msgid "Driver Distracted"
 msgstr "驾驶员分心"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Driver Monitoring"
 msgstr "驾驶员监控"
 
@@ -620,9 +650,18 @@ msgstr "启用后将切换到 openpilot 的纵向控制。"
 msgid "Engage openpilot"
 msgstr "启用 openpilot"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Engage sunnypilot"
+msgstr "启用 sunnypilot"
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "Engage sunnypilot with your cruise control buttons."
 msgstr "使用车辆的巡航控制按钮启用 sunnypilot。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Engaging and controlling sunnypilot"
+msgstr "如何启用和控制 sunnypilot"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
 msgid "Ensure you're connected to the internet and try again."
@@ -677,6 +716,7 @@ msgid "Finish Setup"
 msgstr "完成设置"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Finish Training"
 msgstr "完成培训"
 
@@ -766,6 +806,14 @@ msgstr "在手机上前往 https://connect.comma.ai"
 msgid "Grant SSH access to all public keys in your GitHub settings. Only enter your own username."
 msgstr "允许 GitHub 设置中的所有公钥通过 SSH 访问。请仅输入你自己的用户名。"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "Green, orange, or red means both are on."
+msgstr "绿色、橙色或红色表示辅助转向和车速控制均已开启。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Green: Steering + Speed"
+msgstr "绿色：转向和车速控制"
+
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "HIGH"
 msgstr "高"
@@ -773,6 +821,10 @@ msgstr "高"
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Help improve driver monitoring by including your driving data in the training data set."
 msgstr "将驾驶数据纳入训练数据集，以帮助改进驾驶员监控。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Help improve driver monitoring by sharing your driver camera data with comma for the training data set."
+msgstr "你可以将驾驶员摄像头数据分享给 comma，用于训练数据集，帮助改进驾驶员监控。"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Hidden Network"
@@ -782,23 +834,34 @@ msgstr "隐藏网络"
 msgid "How to change lanes with openpilot"
 msgstr "如何使用 openpilot 变道"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "How to change lanes with sunnypilot"
+msgstr "如何使用 sunnypilot 变道"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "How to disengage openpilot"
 msgstr "如何退出 openpilot"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "How to disengage sunnypilot"
+msgstr "如何退出 sunnypilot"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "How to engage and control openpilot"
 msgstr "如何启用和控制 openpilot"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "I will be ready to take over at any time!"
 msgstr "我会随时准备接管车辆！"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "I will be ready to take over at any time."
 msgstr "我会随时准备接管车辆。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "I will keep my eyes on the road."
 msgstr "我会始终注视道路。"
 
@@ -814,13 +877,22 @@ msgstr "安装"
 msgid "IP Address"
 msgstr "IP 地址"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "If MADS is set to pause, steering resumes when you release the brake."
+msgstr "如果 MADS 设为暂停，松开制动踏板后，辅助转向会恢复。"
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "If it does not have a clear view of the driver, unplug and remount."
 msgstr "如果摄像头无法清楚拍到驾驶员，请断开设备电源并重新安装。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "If no triangle is present, your car may be using its stock ACC system, and some openpilot features may not be available."
 msgstr "如果没有显示三角形，你的车辆可能正在使用原车 ACC，部分 openpilot 功能可能不可用。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "If no triangle is present, your car may be using its stock ACC system, and some sunnypilot features may not be available."
+msgstr "若未显示三角形，车辆可能正在使用原厂自适应巡航（ACC），部分 sunnypilot 功能可能不可用。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "If openpilot senses that your eyes aren't on the road, the system will go through a series of alerts and actions."
@@ -830,6 +902,10 @@ msgstr "如果检测到你的视线离开道路，openpilot 会发出一系列�
 msgid "If sponsorship status was not updated, please contact a moderator on the community forum at https://community.sunnypilot.ai"
 msgstr "如果赞助状态未更新，请在社区论坛联系版主：https://community.sunnypilot.ai"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "If sunnypilot senses that your eyes aren't on the road, the system will go through a series of alerts and actions."
+msgstr "如果检测到你的视线离开道路，sunnypilot 会发出一系列警报并采取相应措施。"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "If the problem persists, the system will begin decelerating the vehicle."
 msgstr "如果情况持续，系统将开始减速。"
@@ -838,11 +914,36 @@ msgstr "如果情况持续，系统将开始减速。"
 msgid "If you are distracted, openpilot will show alerts of increasing severity, and you will be locked out from engaging."
 msgstr "如果你分心，openpilot 会逐步提高告警等级，并暂时禁止再次启用。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "If you are distracted, sunnypilot shows escalating alerts and locks you out from engaging."
+msgstr "如果你分心，sunnypilot 会逐级发出警报，并禁止你再次启用系统。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "If you are traveling above 20 mph (32 km/h) with steering active, sunnypilot can perform a lane change."
+msgstr "启用辅助转向且车速超过 20 mph（32 km/h）时，sunnypilot 可以辅助变道。"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "If you are traveling above 20 mph (32 km/h), openpilot can perform a lane change."
 msgstr "车速高于 20 mph（32 km/h）时，openpilot 可以执行变道。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "If you never see one, your car's own cruise control manages speed."
+msgstr "如果始终看不到三角形，表示车速由车辆原厂巡航系统控制。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "If you see a car with bars, sunnypilot manages speed."
+msgstr "如果显示带横条的车辆图标，表示车速由 sunnypilot 控制。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "If you see a speed dial, your car's own cruise control manages speed."
+msgstr "如果显示速度表盘，表示车速由车辆原厂巡航系统控制。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "If you see a triangle under the car ahead, sunnypilot manages speed."
+msgstr "如果前车下方有三角形，表示车速由 sunnypilot 控制。"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Improve Driver Monitoring"
 msgstr "改进驾驶员监控"
 
@@ -862,6 +963,10 @@ msgstr "安装更新"
 msgid "Invalid LKAS setting"
 msgstr "车道保持设置不正确"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "It can assist with steering and, on supported cars, accelerating and braking."
+msgstr "系统可辅助转向，在支持的车型上还可辅助加速和制动。"
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "It can assist with steering, accelerating, and braking."
 msgstr "它可以辅助转向、加速和制动。"
@@ -870,7 +975,24 @@ msgstr "它可以辅助转向、加速和制动。"
 msgid "It can slow for curves, stop for stop signs, stop for red lights, and more."
 msgstr "它可以在弯道减速、遇停车标志或红灯时停车等。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "It may slow for red lights and stop signs, but it may not stop."
+msgstr "遇到红灯或停车标志时，系统可能减速，但不一定会停车。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "It may slow for red lights and stop signs, but it may not stop. Always be ready to brake."
+msgstr "遇到红灯或停车标志时，系统可能减速，但不一定会停车。请随时准备制动。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "It won't stop for red lights or stop signs."
+msgstr "原厂巡航不会为红灯或停车标志停车。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "It won't stop for them. Always be ready to brake."
+msgstr "原厂巡航不会为红灯或停车标志停车。请随时准备制动。"
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "It works with an attentive driver, not without one. You must be ready to take over at all times."
 msgstr "使用系统时，驾驶员必须保持专注，并随时准备接管车辆。"
 
@@ -887,6 +1009,7 @@ msgid "KPH"
 msgstr "公里/小时"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Keep in mind that it is not capable of checking if a lane change is safe. This is your job."
 msgstr "系统无法判断变道是否安全，你必须自行确认。"
 
@@ -914,21 +1037,54 @@ msgstr "车道偏离"
 msgid "Lateral Maneuver Mode"
 msgstr "横向操控测试模式"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Learn more at docs.sunnypilot.ai and community.sunnypilot.ai."
+msgstr "了解更多：docs.sunnypilot.ai 和 community.sunnypilot.ai。"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Let's review the functionality and limitations of openpilot before getting started."
 msgstr "开始前，请了解 openpilot 的功能和限制。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Let's review the functionality and limitations of sunnypilot before getting started."
+msgstr "开始之前，请先了解 sunnypilot 的功能和局限。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Let's review. openpilot can:"
 msgstr "回顾一下，openpilot 可以："
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Let's review. sunnypilot can:"
+msgstr "回顾一下，sunnypilot 可以："
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Limited Features"
 msgstr "功能受限"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Longitudinal Maneuver Mode"
 msgstr "纵向操作模式"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "Look at the left side of the driving screen."
+msgstr "请看驾驶界面左侧。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid ""
+"MADS\n"
+"steering"
+msgstr ""
+"MADS\n"
+"辅助转向"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "MADS Steering"
+msgstr "MADS 辅助转向"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "MADS keeps steering assistance independent of cruise control. Customize it anytime in Settings > Steering > Customize MADS."
+msgstr "MADS 让辅助转向独立于巡航控制。可随时在“设置 > 转向 > 自定义 MADS”中调整。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 #: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
@@ -940,9 +1096,17 @@ msgstr "最大"
 msgid "MPH"
 msgstr "英里/小时"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Maintain a maximum speed on supported cars."
+msgstr "在支持的车型上维持设定的最高车速。"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Maintain a maximum speed."
 msgstr "限制最高速度。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Maintain a safe distance from a lead car on supported cars."
+msgstr "在支持的车型上与前车保持安全距离。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Maintain a safe distance from a lead car."
@@ -984,6 +1148,11 @@ msgstr ""
 msgid "Model uncertain at this speed"
 msgstr "模型在当前车速下判断不确定"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "Modular Assistive Driving System (MADS) is enabled by default in sunnypilot."
+msgstr "sunnypilot 默认启用模块化驾驶辅助系统（MADS）。"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/driving.py
 msgid "Monitor the driver even when sunnypilot is not engaged."
 msgstr "即使 sunnypilot 未接管，也持续监控驾驶员。"
@@ -1013,10 +1182,12 @@ msgid "Network"
 msgstr "网络"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "Next, we'll confirm comma four can see you."
 msgstr "接下来将确认 comma four 能否看到您。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "No"
 msgstr "否"
 
@@ -1053,9 +1224,21 @@ msgstr "确定"
 msgid "ONLINE"
 msgstr "在线"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "On cars where sunnypilot controls speed, persistent distraction will begin decelerating the vehicle."
+msgstr "在由 sunnypilot 控制车速的车型上，持续分心会导致车辆开始减速。"
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "On certain supported cars, sunnypilot controls your speed."
 msgstr "在部分受支持的车型上，sunnypilot 可以控制车速。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "On some cars, the lane-keep button turns on steering only."
+msgstr "在部分车型上，按下车道保持按钮只会启用辅助转向。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "On some cars, turning on cruise control or pressing the lane-keep button starts steering only."
+msgstr "在部分车型上，开启巡航或按下车道保持按钮只会启用辅助转向。"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
 msgid "On this car, openpilot defaults to the stock system's built-in ACC."
@@ -1064,6 +1247,10 @@ msgstr "此车型默认使用原车的自适应巡航（ACC）。"
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Once initiated, openpilot will change lanes regardless if another vehicle is present."
 msgstr "一旦开始变道，无论目标车道是否有车，openpilot 都会继续变道。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Once initiated, sunnypilot will change lanes regardless if another vehicle is present."
+msgstr "变道一旦开始，无论是否有其他车辆，sunnypilot 都会继续变道。"
 
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Open"
@@ -1134,8 +1321,13 @@ msgid "Pedal Pressed"
 msgstr "踏板已踩下"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Perform Lane Change"
 msgstr "执行变道"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Plan a driving path and assist steering via MADS."
+msgstr "规划行驶路径，并通过 MADS 辅助转向。"
 
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Please connect to Wi-Fi to complete initial pairing"
@@ -1185,6 +1377,18 @@ msgstr "请按 RES 恢复行驶"
 msgid "Press Set to Engage"
 msgstr "按 SET 键启用"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Press the brake pedal or your car's cancel button to disengage speed control."
+msgstr "踩下制动踏板或按下车辆的取消按钮，即可退出车速控制。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Press “SET” to start steering and speed control together."
+msgstr "按下“SET”可同时启用辅助转向和车速控制。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "Pressing the brake or cancel button disengages speed control."
+msgstr "踩下制动踏板或按下取消按钮会退出车速控制。"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered Wi-Fi connection"
 msgstr "在计量制 Wi‑Fi 连接时避免大量上传"
@@ -1204,6 +1408,10 @@ msgstr "预览车内摄像头，确认驾驶员清晰可见。请先关闭车辆
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
 msgstr "预览车内摄像头以确保驾驶员监控视野良好。（车辆必须熄火）"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Purple: Speed Only"
+msgstr "紫色：仅控制车速"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "QR Code Error"
@@ -1226,8 +1434,13 @@ msgid "Re-enter the \"sunnylink\" panel to verify sponsorship status"
 msgstr "重新进入「sunnylink」面板，确认赞助状态"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "React to unsafe situations like close vehicle cut-ins or road hazards."
 msgstr "应对近距离加塞、道路危险等不安全情况。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Read more at docs.sunnypilot.ai and docs.comma.ai/limitations."
+msgstr "详见 docs.sunnypilot.ai 和 docs.comma.ai/limitations。"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Reboot"
@@ -1314,6 +1527,7 @@ msgid "Reset Calibration"
 msgstr "重置校准"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Restart"
 msgstr "重启"
 
@@ -1377,6 +1591,10 @@ msgstr "扫描二维码访问 sunnyhaibin 的 GitHub Sponsors 页面"
 msgid "Scanning Wi-Fi networks..."
 msgstr "正在扫描 Wi‑Fi 网络…"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Screen borders show active controls: green for both, cyan for steering only, and purple for speed only."
+msgstr "屏幕边框颜色表示控制状态：绿色为转向和车速，青色仅为转向，紫色仅为车速。"
+
 #: openpilot/system/ui/sunnypilot/widgets/tree_dialog.py
 msgid "Search"
 msgstr "搜索"
@@ -1387,10 +1605,12 @@ msgid "Seatbelt Unlatched"
 msgstr "未系安全带"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "See other cars during a lane change."
 msgstr "在变道时识别其他车辆。"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "See your car's manual for info and limits that may apply."
 msgstr "请查阅车辆手册，了解相关说明和可能适用的限制。"
 
@@ -1426,11 +1646,16 @@ msgstr "设定速度已更改"
 msgid "Set the access point name required by your cellular carrier. Leave blank for automatic configuration."
 msgstr "填写运营商要求的接入点名称。留空时自动配置。"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "Set your speed with your cruise control buttons."
+msgstr "使用巡航控制按钮设定车速。"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "Share the device's internet connection through a Wi-Fi hotspot."
 msgstr "通过 Wi-Fi 热点共享本设备的网络连接。"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "Sharing your data with comma helps improve openpilot and sunnypilot for everyone."
 msgstr "与 comma 分享数据有助于改进 openpilot 和 sunnypilot。"
 
@@ -1453,6 +1678,14 @@ msgstr "延后更新"
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Software"
 msgstr "软件"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "Some cars disengage both on brake. Customize MADS in sunnylink."
+msgstr "部分车型制动时会同时退出两项控制。可在 sunnylink 中自定义 MADS。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Speed Control"
+msgstr "车速控制"
 
 #: openpilot/sunnypilot/selfdrive/selfdrived/events.py
 msgid "Speed Limit Assist: set to {speed} {unit} to engage"
@@ -1481,6 +1714,10 @@ msgstr ""
 "积极模式跟车更近，加速和制动更强。\n"
 "舒缓模式与标准模式的跟车距离相同，加速更平缓。\n"
 "支持的车型可通过方向盘上的跟车距离按键切换。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "Status dot: cyan is steering only, purple is speed only."
+msgstr "状态点为青色表示仅辅助转向，紫色表示仅控制车速。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Stay engaged while the driver is distracted."
@@ -1518,6 +1755,14 @@ msgstr "驾驶员正在转向"
 msgid "Steering Temporarily Unavailable"
 msgstr "转向辅助暂不可用"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "Steering may stay on after you brake or cancel, depending on your car and settings."
+msgstr "制动或取消巡航后，辅助转向可能仍然开启，具体取决于车型和设置。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Steering may stay on, depending on your car and MADS settings."
+msgstr "辅助转向可能仍然开启，具体取决于车型和 MADS 设置。"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Stock AEB: Risk of Collision"
 msgstr "原车自动紧急制动：有碰撞风险"
@@ -1525,6 +1770,10 @@ msgstr "原车自动紧急制动：有碰撞风险"
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Stock LKAS: Lane Departure Detected"
 msgstr "原车车道保持检测到偏离"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Stop reliably for red lights and stop signs."
+msgstr "遇到红灯或停车标志时可靠停车。"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/device/device_layout.py
 msgid ""
@@ -1564,34 +1813,46 @@ msgid "Take Control"
 msgstr "请接管"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Tap the alert to continue"
 msgstr "点按告警以继续"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Tap the brake pedal to continue"
 msgstr "点按制动踏板图示以继续"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Tap the driver to continue"
 msgstr "点按驾驶员图示以继续"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Tap the driving path to continue"
 msgstr "点按行驶路径以继续"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Tap the lead car indicator"
 msgstr "点按前车指示标记"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Tap the max speed to continue"
 msgstr "点按最高速度以继续"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Tap the status preview to continue"
+msgstr "点按状态预览继续"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Tap the steering wheel to continue"
 msgstr "点按方向盘图示以继续"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Tap “SET” in the image to continue"
 msgstr "点按图中的「SET」以继续"
 
@@ -1604,10 +1865,12 @@ msgid "Tethering Password"
 msgstr "网络共享密码"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "The Driving Path"
 msgstr "行驶路径"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "The Lead Car Indicator"
 msgstr "前车指示标记"
 
@@ -1616,6 +1879,7 @@ msgid "The device clock is not ready. Check the internet connection and try agai
 msgstr "设备时间尚未同步。请检查网络连接，等时间同步后重试。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "The lead car indicator is displayed as a triangle under the lead car."
 msgstr "前车指示标记以三角形显示在前车下方。"
 
@@ -1623,9 +1887,22 @@ msgstr "前车指示标记以三角形显示在前车下方。"
 msgid "The sequence of turn signal and wheel nudge will prompt openpilot to change lanes."
 msgstr "打开转向灯后轻转方向盘，会提示 openpilot 开始变道。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "The sequence of turn signal and wheel nudge will prompt sunnypilot to change lanes."
+msgstr "先打转向灯，再轻转方向盘，便会触发 sunnypilot 变道。"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "These are usually located on the steering wheel or on a control lever near the steering column."
 msgstr "这些按钮通常位于方向盘或转向柱附近的控制拨杆上。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "This depends on your car and MADS settings."
+msgstr "具体取决于车型和 MADS 设置。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "This guide can be replayed at any time from Device settings."
+msgstr "你可以随时在设备设置中重新查看本指南。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "This guide can be replayed at any time from the device settings."
@@ -1638,6 +1915,10 @@ msgstr "这是车速上限。遇到弯道、特定道路场景、红灯或停车
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "This means openpilot is designed to work with you, not without you."
 msgstr "这意味着你必须参与驾驶，openpilot 仅提供辅助。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "This means sunnypilot is designed to work with you, not without you."
+msgstr "这意味着 sunnypilot 只能辅助你驾驶，不能代替你。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "To read more about openpilot, visit github.com/commaai/openpilot and join the community at discord.comma.ai."
@@ -1790,6 +2071,7 @@ msgid "Welcome to openpilot"
 msgstr "欢迎使用 openpilot"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Welcome to sunnypilot"
 msgstr "欢迎使用 sunnypilot"
 
@@ -1797,17 +2079,26 @@ msgstr "欢迎使用 sunnypilot"
 msgid "What is openpilot?"
 msgstr "什么是 openpilot？"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "What is sunnypilot?"
+msgstr "什么是 sunnypilot？"
+
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "When enabled, pressing the accelerator pedal will disengage sunnypilot."
 msgstr "开启后，踩下加速踏板会退出 sunnypilot。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "When it's safe, gently nudge the steering wheel towards your desired lane."
 msgstr "确认安全后，向目标车道方向轻转方向盘。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "When you are ready to engage openpilot at a comfortable speed, engage the cruise control system and press “SET” to begin."
 msgstr "达到合适车速并准备启用 openpilot 时，打开巡航控制并按下「SET」。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "When you brake, steering may stay on, turn off, or pause until you release the brake."
+msgstr "制动时，辅助转向可能保持开启、关闭，或暂停至你松开制动踏板。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "When you encounter a potentially unsafe situation or need to exit a highway, disengage openpilot by pressing the brake pedal."
@@ -1816,6 +2107,10 @@ msgstr "遇到潜在危险或需要驶离高速公路时，请踩下制动踏板
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "While engaged, you can override the accelerator and steering at any time."
 msgstr "启用后，您可以随时接管油门和转向。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "While engaged, you can override the accelerator, brake, and steering at any time."
+msgstr "系统启用时，你可以随时接管加速、制动和转向。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "While openpilot is engaged, you may keep your hands on the wheel to override steering controls."
@@ -1833,13 +2128,22 @@ msgstr "Wi‑Fi 计量网络"
 msgid "With openpilot engaged, turn on your signal and check your surroundings."
 msgstr "openpilot 启用时，请打开转向灯并观察周围路况。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "With sunnypilot steering active (including MADS), turn on your signal and check your surroundings."
+msgstr "启用 sunnypilot 辅助转向（包括 MADS）后，打开转向灯并观察周围情况。"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "Wrong password"
 msgstr "密码错误"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Yes"
 msgstr "是"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "You can override the accelerator, brake, and steering at any time."
+msgstr "你可以随时接管加速、制动和转向。"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "You must accept the Terms of Service in order to use sunnypilot."
@@ -1854,10 +2158,12 @@ msgid "You must accept the Terms of Service to use sunnypilot. Read the latest t
 msgstr "你必须接受服务条款才能使用 sunnypilot。继续前，请访问 https://sunnypilot.ai/terms 阅读最新条款。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "You must pay attention at all times."
 msgstr "你必须始终集中注意力。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "You must stay alert and be ready to retake control of the vehicle at all times."
 msgstr "请始终保持警觉，并随时准备接管车辆。"
 
@@ -1865,7 +2171,12 @@ msgstr "请始终保持警觉，并随时准备接管车辆。"
 msgid "Your attention is required at all times to drive with openpilot."
 msgstr "使用 openpilot 驾驶时必须始终集中注意力。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "Your attention is required at all times to drive with sunnypilot."
+msgstr "使用 sunnypilot 时，你必须始终保持专注。"
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
 msgid "Your preference can be changed at any time in Settings. Would you like to share your data?"
 msgstr "你可以随时在设置中修改此选项。是否分享你的数据？"
 
@@ -1891,6 +2202,7 @@ msgid "aggressive"
 msgstr "积极"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "allow data uploading"
 msgstr "允许上传数据"
 
@@ -1970,6 +2282,7 @@ msgid "cellular metered"
 msgstr "限制蜂窝流量"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid ""
 "changing\n"
 "lanes"
@@ -2080,11 +2393,20 @@ msgstr "设备 ID"
 msgid "device id"
 msgstr "设备 ID"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid ""
+"disable\n"
+"sunnylink"
+msgstr ""
+"停用\n"
+"sunnylink"
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
 msgid "disengage to enable always offroad"
 msgstr "请先退出驾驶辅助，再启用常驻离线模式"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "do you want to share video data for training?"
 msgstr "是否分享视频数据用于训练？"
 
@@ -2121,10 +2443,12 @@ msgid ""
 msgstr "驾驶员摄像头预览"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "driver camera data"
 msgstr "驾驶员摄像头数据"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid ""
 "driver monitoring\n"
 "check"
@@ -2143,6 +2467,14 @@ msgstr "驾驶风格"
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "edit"
 msgstr "编辑"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid ""
+"enable\n"
+"sunnylink"
+msgstr ""
+"启用\n"
+"sunnylink"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
 msgid "enable ADB"
@@ -2179,6 +2511,7 @@ msgid "enabling alpha longitudinal"
 msgstr "启用实验性纵向控制"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid ""
 "engaging\n"
 "sunnypilot"
@@ -2355,6 +2688,7 @@ msgid "never"
 msgstr "从不"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 #: openpilot/system/ui/mici_setup.py
 msgid "next"
 msgstr "下一步"
@@ -2372,10 +2706,12 @@ msgid "no sim"
 msgstr "无 SIM 卡"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "no, don't upload"
 msgstr "不上传"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "not a self-driving car"
 msgstr "不是自动驾驶系统"
 
@@ -2483,6 +2819,22 @@ msgstr "进度"
 msgid "queued"
 msgstr "排队中"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid ""
+"read more about\n"
+"sunnypilot docs"
+msgstr ""
+"查看\n"
+"sunnypilot 文档"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid ""
+"read more about\n"
+"system limitations"
+msgstr ""
+"了解\n"
+"系统限制"
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "read more about openpilot limitations"
 msgstr "了解 openpilot 的使用限制"
@@ -2563,6 +2915,7 @@ msgstr "滑动查看详情"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 #: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "scroll to continue"
 msgstr "滑动以继续"
 
@@ -2646,6 +2999,10 @@ msgstr "小模型"
 msgid "software"
 msgstr "软件"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "speed control"
+msgstr "车速控制"
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "sponsor"
 msgstr "赞助者"
@@ -2682,6 +3039,10 @@ msgstr "sunnylink"
 msgid "sunnylink dongle id not found"
 msgstr "未找到 sunnylink 设备 ID"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "sunnylink enables remote access to your device, plus settings backup and restore."
+msgstr "sunnylink 支持远程访问设备，以及备份和恢复设置。"
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "sunnylink uploader"
 msgstr "sunnylink 上传"
@@ -2698,19 +3059,41 @@ msgstr "sunnypilot 暂不可用"
 msgid "sunnypilot adaptive cruise control"
 msgstr "sunnypilot 自适应巡航"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "sunnypilot can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."
+msgstr "sunnypilot 可同时检测两辆车。检测到车辆切入时，会显示第二个三角形。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "sunnypilot can perform assisted lane changes while steering is active."
+msgstr "启用辅助转向时，sunnypilot 可辅助变道。"
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "sunnypilot can perform assisted lane changes."
 msgstr "sunnypilot 可以辅助变道。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "sunnypilot cannot:"
+msgstr "sunnypilot 不能："
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "sunnypilot is a driver assistance system."
 msgstr "sunnypilot 是驾驶辅助系统。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "sunnypilot is an advanced driver assistance system."
+msgstr "sunnypilot 是一套高级驾驶辅助系统。"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "sunnypilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart sunnypilot if the car is powered on."
 msgstr "sunnypilot 会持续校准，通常无需重置。车辆已通电时，重置校准会重启 sunnypilot。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "sunnypilot is controlled using your car's cruise control and lane-keep inputs."
+msgstr "使用车辆的巡航控制和车道保持按键来控制 sunnypilot。"
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "sunnypilot is not a self-driving car. You are fully responsible for driving the car."
 msgstr "sunnypilot 不是自动驾驶系统。您对车辆驾驶负全部责任。"
 
@@ -2728,17 +3111,30 @@ msgstr ""
 "\n"
 "Firehose 模式可上传更多训练数据，以改进 openpilot 的驾驶模型。更多数据有助于训练更大的模型并改善驾驶表现。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "sunnypilot monitors your awareness through the device's driver-facing camera."
+msgstr "sunnypilot 通过设备上朝向驾驶员的摄像头监测你的注意力。"
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "sunnypilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
 msgstr "sunnypilot 要求设备安装角度左右各不超过 4°、向上不超过 5°、向下不超过 9°。"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "sunnypilot uses the cabin camera to monitor driver attentiveness."
 msgstr "sunnypilot 使用车内摄像头监测驾驶员是否专注。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "sunnypilot uses the road-facing camera to plan the best path to drive."
+msgstr "sunnypilot 通过前视摄像头规划最佳行驶路径。"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "sunnypilot uses your set speed as a maximum, not a target speed to drive."
 msgstr "sunnypilot 将您设置的车速作为上限，而不是目标行驶速度。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/training_guide.py
+msgid "sunnypilot will not recognize scenarios like construction zones, close cut-ins, or pedestrians."
+msgstr "sunnypilot 无法识别施工区域、近距离加塞或行人等情况。"
 
 #: openpilot/system/ui/mici_setup.py
 msgid ""
@@ -2753,6 +3149,7 @@ msgid "swipe down to go back"
 msgstr "向下滑动返回"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "swipe for QR code"
 msgstr "滑动查看二维码"
 
@@ -2874,6 +3271,7 @@ msgstr ""
 "网络连接…"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
 msgid "welcome to sunnypilot"
 msgstr "欢迎使用 sunnypilot"
 
